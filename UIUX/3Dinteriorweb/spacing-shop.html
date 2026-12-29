@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spacing - 쇼핑하기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.0/nanumbarungothic.css">
+<style>
+:root{
+  --bg:#a69180;
+  --card:#f4ede4;
+  --nav-bg:#fff8ef;
+
+  /* 상품 이미지 (Figma 임시 URL, 7일 후 만료)
+     → 내보낸 이미지를 images/ 폴더에 저장하고 경로만 교체하세요 */
+  --img-lamp:   url("./전등.png");
+  --img-chair-1:url("./의자.png");
+  --img-chair-2:url("./의자2.png");
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:"NanumBarunGothic","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:#6f6155;color:#000;line-height:1.4
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+
+/* 모바일 화면 (402px 기준) */
+.app{width:100%;max-width:402px;min-height:100vh;margin:0 auto;background:var(--bg);padding-bottom:110px}
+
+/* 상태바 + 헤더 */
+.status{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 24px 0 32px;font-size:17px;font-weight:700}
+.status .icons{display:flex;gap:7px;align-items:center}
+.status .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.status .bars i{width:3.3px;background:#000;border-radius:2px}
+
+.header{position:relative;display:flex;align-items:center;justify-content:center;height:27px;margin-top:30px}
+.header h1{font-size:16px;font-weight:700}
+.header .back{position:absolute;left:21px;top:50%;transform:translateY(-50%);width:18px;height:18px}
+.header .back svg{width:18px;height:18px;stroke:#000;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.header .actions{position:absolute;right:17px;top:0;display:flex;gap:14px}
+.header .actions svg{width:27px;height:27px;stroke:#000;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.header .actions .bell{fill:#000}
+
+/* 카테고리 탭 */
+.tabs{display:flex;justify-content:space-between;gap:12px;margin:50px 38px 0 49px;font-size:16px}
+.tabs button{position:relative;padding-bottom:2px;font-weight:400;white-space:nowrap}
+.tabs button[aria-selected="true"]{font-weight:700}
+.tabs button[aria-selected="true"]::after{
+  content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#000
+}
+.tabs button:focus-visible{outline:2px solid #000;outline-offset:4px}
+
+/* 상품 그리드 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 14px;padding:32px 19px 0 21px}
+.card{position:relative;height:245px;background:var(--card);border-radius:12px;overflow:hidden}
+.card .pic{height:149px;background-size:cover;background-position:center}
+.card .name{position:absolute;left:15px;top:173px;font-size:14px;font-weight:700;white-space:nowrap}
+.card .brand{position:absolute;left:103px;top:177px;font-size:10px;color:#8e8e8e}
+.card .price{position:absolute;left:15px;top:192px;font-size:14px;display:flex;gap:7px;white-space:nowrap}
+.card .price .off{color:red}
+.card .btns{position:absolute;right:7px;bottom:4px;display:flex;gap:9px;align-items:center}
+.card .btns button{width:24px;height:24px;display:grid;place-items:center}
+.card .btns svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card .btns button:hover svg{stroke:#bda98f}
+.card .btns .on svg{stroke:#664a2a}
+.card .btns .bm.on svg{fill:#664a2a}
+.card .btns .lv.on svg{fill:red;stroke:red}
+
+/* 하단 네비게이션 */
+.nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:402px;height:78px;
+  background:var(--nav-bg);display:flex;justify-content:space-around;align-items:flex-start;padding:12px 14px 0;z-index:10
+}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;min-width:52px}
+.nav svg{width:28px;height:28px;fill:#000}
+.nav a:hover{opacity:.65}
+
+@media (max-width:380px){
+  .card .brand{left:92px}
+  .card .name{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="icons">
+      <span class="bars"><i style="height:6px"></i><i style="height:9px"></i><i style="height:11px"></i><i style="height:14px"></i></span>
+      <svg width="19" height="14" viewBox="0 0 19 14" fill="#000"><path d="M9.500 2.500c2.600 0 5 1 6.800 2.700l1.200-1.300A12.400 12.400 0 0 0 9.500.7C6.100.7 3 2 .8 4.200l1.200 1.300A9.700 9.700 0 0 1 9.500 2.500zm0 4c1.500 0 2.900.6 4 1.600l1.200-1.300a8.200 8.200 0 0 0-10.400 0L5.500 8.100c1.100-1 2.500-1.600 4-1.600zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      <svg width="29" height="14" viewBox="0 0 29 14"><rect x=".5" y=".5" width="25" height="13" rx="3.500" fill="none" stroke="#000" opacity=".5"/><rect x="2" y="2" width="22" height="10" rx="2" fill="#000"/><rect x="27" y="4.500" width="2" height="5" rx="1" fill="#000" opacity=".5"/></svg>
+    </span>
+  </div>
+
+  <header class="header">
+    <a class="back" href="spacing-main.html" aria-label="뒤로가기"><svg viewBox="0 0 18 18"><path d="M11.500 2.500L5 9l6.500 6.500"/></svg></a>
+    <h1>쇼핑하기</h1>
+    <div class="actions">
+      <button aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button aria-label="알림"><svg class="bell" viewBox="0 0 24 24"><path d="M12 2a1.500 1.500 0 0 0-1.500 1.500v.7A6.500 6.500 0 0 0 5.500 10.500v4L4 17v1h16v-1l-1.500-2.500v-4a6.500 6.500 0 0 0-5-6.300v-.7A1.500 1.500 0 0 0 12 2zm-2.500 17a2.500 2.500 0 0 0 5 0z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- 프로토타입: 가구/소품/소제/페브릭 클릭 → 탭 선택 상태 변경 (전체가 기본) -->
+  <div class="tabs" role="tablist" aria-label="카테고리">
+    <button role="tab" aria-selected="true"  data-cat="all">전체</button>
+    <button role="tab" aria-selected="false" data-cat="furniture">가구</button>
+    <button role="tab" aria-selected="false" data-cat="props">소품</button>
+    <button role="tab" aria-selected="false" data-cat="cleaning">소제</button>
+    <button role="tab" aria-selected="false" data-cat="fabric">페브릭</button>
+  </div>
+
+  <main class="grid" id="grid" aria-label="상품 목록"></main>
+
+  <nav class="nav" aria-label="하단 메뉴">
+    <!-- 프로토타입: Home Page 클릭 → 메인 화면(노드 212:756) -->
+    <a href="spacing-main.html"><svg viewBox="0 0 26 26"><path d="M13 2L1.500 12H5v11h5.500v-7h5v7H21V12h3.500z"/></svg>홈</a>
+    <!-- 프로토타입: Ball Point Pen 클릭 → AI 디자인 화면(노드 232:483) -->
+    <a href="ai-design.html"><svg viewBox="0 0 28 28"><path d="M20.500 2.500l5 5L9 24l-7 2 2-7zM17 6l5 5" fill="#000" stroke="#fff" stroke-width="1.200"/></svg>AI 디자인</a>
+    <a href="#"><svg viewBox="0 0 30 30"><path d="M2 2h12v12H2zM16 2h12v12H16zM2 16h12v12H2zM16 16h12v12H16z"/></svg>프로젝트</a>
+    <a href="spacing-shop.html" aria-current="page"><svg viewBox="0 0 27 27"><path d="M1 2h4l1 3h19l-3 10H8.500L9 17h14v2.500H7L4 4.500H1zM9 21.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>쇼핑</a>
+    <a href="spacing_profile.html"><svg viewBox="0 0 28 28"><circle cx="14" cy="8" r="6"/><path d="M2 27c0-7 5-11 12-11s12 4 12 11z"/></svg>프로필</a>
+  </nav>
+</div>
+
+<script>
+  // 상품 데이터 (API 연결 시 이 배열만 교체하면 됩니다)
+  var products = [
+    { name:'우드 느낌 전등',   brand:'브랜드', off:'20%', price:'30,000원', img:'--img-lamp' },
+    { name:'편한 우드 의자',   brand:'브랜드', off:'30%', price:'55,000원', img:'--img-chair-1' },
+    { name:'세련 우드 의자',   brand:'브랜드', off:'20%', price:'60,200원', img:'--img-chair-2' },
+    { name:'우드 느낌 전등',   brand:'브랜드', off:'45%', price:'45,000원', img:'--img-lamp' },
+    { name:'우드 느낌 전등',   brand:'브랜드', off:'20%', price:'30,000원', img:'--img-lamp' },
+    { name:'편한 우드 의자',   brand:'브랜드', off:'30%', price:'55,000원', img:'--img-chair-1' },
+    { name:'세련 우드 의자',   brand:'브랜드', off:'20%', price:'60,200원', img:'--img-chair-2' },
+    { name:'우드 느낌 전등',   brand:'브랜드', off:'45%', price:'45,000원', img:'--img-lamp' }
+  ];
+
+  var cart = '<svg viewBox="0 0 24 24"><path d="M1.500 3h3l1 3h15l-2.500 8H7.500L8 16h11"/><circle cx="9" cy="20" r="1.300"/><circle cx="18" cy="20" r="1.300"/><path d="M12 7.500v4M10 9.500h4"/></svg>';
+  var bm   = '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>';
+  var heart= '<svg viewBox="0 0 24 24"><path d="M12 20.500s-8-5-8-11A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500c0 6-8 11-8 11z" fill="inherit"/></svg>';
+
+  var grid = document.getElementById('grid');
+  grid.innerHTML = products.map(function (p) {
+    return '<article class="card">' +
+      '<div class="pic" style="background-image:var(' + p.img + ')" role="img" aria-label="' + p.name + '"></div>' +
+      '<h2 class="name">' + p.name + '</h2><span class="brand">' + p.brand + '</span>' +
+      '<p class="price"><span class="off">' + p.off + '</span><span>' + p.price + '</span></p>' +
+      '<div class="btns">' +
+        '<button class="cart" aria-label="장바구니 담기">' + cart + '</button>' +
+        '<button class="bm" aria-label="북마크">' + bm + '</button>' +
+        '<button class="lv" aria-label="좋아요">' + heart + '</button>' +
+      '</div></article>';
+  }).join('');
+
+  // 북마크 / 좋아요 토글
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.bm, .lv');
+    if (b) b.classList.toggle('on');
+  });
+
+  // 카테고리 탭 선택
+  document.querySelectorAll('.tabs [role="tab"]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.tabs [role="tab"]').forEach(function (t) {
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      // 필요하면 여기서 tab.dataset.cat 값으로 상품을 필터링하세요.
+    });
+  });
+</script>
+</body>
+</html>

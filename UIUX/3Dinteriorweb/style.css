@@ -1,0 +1,89 @@
+@charset "UTF-8";
+:root{--tan:#a69080;--olive:#545235;--brown:#654a2a;--cream:#fff8ee;--beige:#f6ede4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Nanum Gothic",sans-serif;background:var(--cream);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block}
+
+/* 로그인 */
+.login .page{width:1728px;height:1117px;display:flex;color:var(--brown)}
+.left{width:980px;background:var(--tan);position:relative;color:#fff}
+.left>*{position:absolute}
+.back{left:42px;top:64px;font-size:36px}
+.dot{left:529px;top:279px;width:101px;height:101px;border-radius:50%;background:#fff}
+.welcome{left:65px;top:415px;width:570px}
+.slogan{left:580px;top:573px;font-size:40px;white-space:nowrap}
+.login main{flex:1;background:var(--cream);padding:146px 78px 0;text-align:center}
+.login h1{font-size:23px;font-weight:400;margin-bottom:53px}
+.box{width:592px;height:100px;border:2px solid var(--tan);border-radius:12px;background:none;display:flex;align-items:center;color:var(--tan);font-size:23px;margin-bottom:13px;text-align:left}
+.box img{width:58px;margin:0 58px 0 22px}
+.box input{flex:1;border:0;background:none;outline:0;height:100%}
+.box input::placeholder{color:var(--tan)}
+.box:focus-within{outline:3px solid var(--olive)}
+.submit{display:block;width:453px;height:76px;margin:29px auto 0;border:0;border-radius:12px;background:var(--olive);color:#fff;font-size:23px}
+.or{margin:40px 0 49px;color:var(--tan);font-size:23px}
+.help{margin-top:32px;font-size:16px}
+.help a{font-weight:800;margin:0 8px}
+
+/* 공통 상단 메뉴 */
+header{height:85px;background:var(--olive);color:#fff;display:flex;align-items:center;padding:0 30px 0 25px}
+.search{width:367px;height:52px;border:2px solid #fff;border-radius:30px;display:flex;align-items:center;gap:12px;padding:0 18px;font-size:30px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:18px}
+nav{display:flex;height:100%;margin-left:56px;font-size:20px}
+nav a{display:flex;align-items:center;padding:0 52px}
+nav a.on{background:#fff;color:#000;font-weight:800}
+.index nav a:hover{background:#fff;color:#000}
+.account{margin-left:auto;display:flex;align-items:center;gap:20px}
+.avatar{width:54px;height:54px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:26px}
+
+/* 메인 */
+.index .page{width:1624px;background:var(--beige)}
+.index header{margin-top:0;height:81px}
+.hero{position:relative;height:517px;background:url("./디자인4.PNG") center/cover;color:#fff}
+.hero>*{position:absolute;white-space:nowrap}
+.logo{left:79px;top:44px;width:245px}
+.hero h1{left:90px;top:181px;font-size:39px;font-weight:400}
+.hero p{left:90px;top:260px;font-size:22px}
+.start{left:69px;top:330px;width:347px;height:82px;border-radius:40px;background:var(--brown);display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 24px;font-size:19px;box-shadow:0 4px 8px #0004}
+.index main{padding:44px 61px 80px 55px}
+.head{display:flex;justify-content:space-between;margin-bottom:38px;color:#777;font-size:19px}
+.head h2{font-size:19px;color:#000}
+.grid{display:grid;grid-template-columns:repeat(2,733px);gap:70px 42px}
+.design{display:grid;grid-template-columns:1fr auto}
+.design img{grid-column:1/-1;width:733px;height:530px;object-fit:cover}
+.design strong{grid-column:1;font-size:19px;margin-top:14px}
+.design span{grid-column:1;font-size:19px;color:#777;margin-top:14px}
+.design b{grid-column:2;grid-row:2/4;align-self:center;font-size:40px;font-weight:400;color:#ccc;margin-right:22px}
+footer{height:115px;background:var(--brown);color:#fff;display:flex;align-items:center;gap:30px;padding:0 37px;font-size:20px}
+footer img{width:54px}
+footer p{margin-left:auto}
+
+/* 프로필 */
+.profile .page{width:1728px;padding-bottom:180px}
+.cover{position:relative;height:412px;background:url(images/profile-bg.jpg) center/cover}
+.cover>*{position:absolute}
+.photo{left:454px;top:153px;width:197px;height:197px;border-radius:50%;background:#fff}
+.photo button{position:absolute;right:9px;bottom:-7px;width:60px;height:60px;border:0;border-radius:50%;background:var(--olive);color:#fff;font-size:30px}
+.cover h1{left:713px;top:201px;font-size:25px}
+.cover p{left:713px;top:241px;font-size:17px}
+.edit{left:713px;top:308px;width:149px;height:40px;border:1px solid var(--brown);border-radius:20px;background:none;font-size:14px;color:var(--brown)}
+.profile main{padding:42px 114px 0}
+.profile h2{font-size:32px;margin-bottom:28px}
+.profile h2 small{font-size:16px;font-weight:400;color:#777;margin-left:14px}
+.projects{display:flex;gap:63px;margin-bottom:42px}
+.projects article{width:458px;height:465px;background:var(--beige);border-radius:12px;overflow:hidden}
+.projects img{width:100%;height:366px;object-fit:cover}
+.projects h3{font-size:16px;margin:19px 22px}
+.projects p{display:flex;justify-content:space-between;margin:0 24px 0 22px;font-size:13px}
+.profile h2+.orders{margin-top:58px}
+.orders{display:flex;gap:33px;overflow-x:auto}
+.orders article{flex:0 0 250px;background:var(--beige);border-radius:0 0 12px 12px;padding-bottom:13px}
+.orders img{width:250px;height:250px;object-fit:cover;object-position:left;background:#fff}
+.orders h3,.orders p{margin:10px 12px 0 15px;white-space:nowrap}
+.orders h3{font-size:16px}
+.orders small{font-size:12px;font-weight:400;color:#777}
+.orders p{display:flex;justify-content:space-between;align-items:end}
+.orders em{font-style:normal;font-size:12px}
+.orders .sub{font-size:12px;color:#777}
