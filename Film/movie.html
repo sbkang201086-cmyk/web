@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영화 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+<!--
+  이미지는 모두 Figma 임시 URL(7일 후 만료)입니다.
+  이미지를 내보내 images/ 폴더에 저장한 뒤, 이 파일에서
+  "https://www.figma.com/api/mcp/asset/ab867891-12e4-43ef-9a0b-5c714ecf584b" 를 "images" 로 일괄 바꾸기(Find & Replace) 하세요.
+  (파일명은 해시 이름 그대로입니다. 예: images/bcedcb5640648175.png)
+-->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--k:1;--padx:clamp(20px,3.5vw,53px)}
+body{font-family:"Nanum Gothic","NanumGothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#fff;color:#fff;line-height:1.5;overflow-x:hidden}
+img{display:block}
+@keyframes movie-drop-in{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
+body>.top-nav a,body>.top-nav button,.film .title>*,.film .role>*,.film .tags li,.film .tags-status,.film .video-link,.film .inner>.lbl,.film .inner>.txt,.page-footer .back-to-top{animation:movie-drop-in .7s cubic-bezier(.16,1,.3,1) both}
+.top-nav{position:fixed;inset:0 0 auto;z-index:10;width:100%;height:72px;background:rgba(255,255,255,0);color:#fff}
+.top-nav-inner{width:min(100%,1440px);height:100%;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.top-nav a,.top-nav button{color:inherit;text-decoration:none;font-size:18px;font-weight:700;white-space:nowrap}
+.top-nav button{font-family:inherit;line-height:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.top-nav a:focus-visible,.top-nav button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.top-nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.top-nav-links>li{position:relative}
+.top-nav-submenu{
+  position:absolute;top:100%;left:0;display:flex;flex-direction:column;gap:10px;
+  min-width:100%;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity .25s ease,transform .25s ease,visibility .25s ease
+}
+.top-nav-links>li:hover .top-nav-submenu,.top-nav-links>li:focus-within .top-nav-submenu{
+  opacity:1;visibility:visible;transform:translateY(0)
+}
+.film{position:relative;overflow:hidden;background:#fff}
+.film .hero{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max(100%,1440px);height:var(--hh);object-fit:cover}
+.film .shade{position:absolute;left:0;right:0;top:var(--otop);bottom:0;background:var(--shade) 0 0/100% 100% no-repeat,var(--tone)}
+#rps{--shade:linear-gradient(to bottom,rgba(111,127,114,0) 0,rgba(111,127,114,0) calc(var(--ty) - var(--otop) + 64px),rgba(111,127,114,1) calc(var(--ty) - var(--otop) + 164px))}
+#rps .shade{background:var(--shade) 0 0/100% 100% no-repeat}
+.stage-toggle{font:inherit;line-height:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.stage-toggle:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.stage.is-expanded::after{transform:translateX(-50%) rotate(225deg)}
+.stage-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .3s ease}
+.stage-panel.is-open{grid-template-rows:1fr;opacity:1}
+.stage-panel-inner{min-height:0;overflow:hidden}
+.stage-panel-inner>.lbl:first-child{margin-top:0}
+.stage-panel-inner>.row:first-child{margin-top:18px}
+#chayeon .shade{background:linear-gradient(to bottom,rgba(71,71,71,0) 0,rgba(71,71,71,0) calc(var(--ty) - var(--otop) - 16px),rgba(71,71,71,1) calc(var(--ty) - var(--otop) + 110px)) 0 0/100% 100% no-repeat}
+#mountain .shade{background:linear-gradient(to bottom,rgba(36,45,62,0) 0,rgba(36,45,62,1) 300px,rgba(36,45,62,1) 100%) 0 0/100% 100% no-repeat}
+#vampire .shade{background:linear-gradient(to bottom,rgba(66,85,104,0) 0,rgba(66,85,104,0) calc(var(--ty) - var(--otop) - 16px),rgba(66,85,104,1) calc(var(--ty) - var(--otop) + 230px)) 0 0/100% 100% no-repeat}
+#bread .shade{background:linear-gradient(to bottom,rgba(55,23,21,0) 0,rgba(55,23,21,0) calc(var(--ty) - var(--otop) + 184px),rgba(55,23,21,1) calc(var(--ty) - var(--otop) + 230px)) 0 0/100% 100% no-repeat}
+#tree .shade{background:linear-gradient(to bottom,rgba(138,120,95,0) 0,rgba(138,120,95,0) calc(var(--ty) - var(--otop) + 184px),rgba(138,120,95,1) calc(var(--ty) - var(--otop) + 230px)) 0 0/100% 100% no-repeat}
+.film .inner{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:var(--ty) var(--padx) 80px}
+
+.title{display:flex;align-items:baseline;gap:27px;flex-wrap:wrap}
+.title .y,.title h2{font-size:36px;font-weight:800}
+.title .k{font-size:20px;font-weight:400}
+.role{display:flex;gap:29px;align-items:center;margin-top:28px;font-size:20px;flex-wrap:wrap}
+.role b{font-weight:800}
+.tags{display:flex;gap:16px;list-style:none;margin-top:24px;flex-wrap:wrap}
+.tags li{border:1px solid #fff;border-radius:8px;padding:8px 23px;font-size:20px;font-weight:800;text-align:center;white-space:nowrap}
+.tags-status-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.tags-status-row .tags{margin-top:0}
+.tags-status{color:#fff;font-size:16px;text-align:right;white-space:nowrap}
+.tree-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.tree-actions .tags{margin-top:0}
+.page-footer{width:100%;background:#8A785F}
+.page-footer-inner{display:flex;justify-content:flex-end;max-width:1440px;margin:0 auto;padding:24px var(--padx)}
+.back-to-top{color:#fff;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:.08em}
+.back-to-top:hover{text-decoration:underline}
+.back-to-top:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.video-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #fff;border-radius:8px;padding:8px 16px;color:#fff;text-decoration:none;font-size:16px;font-weight:700;white-space:nowrap}
+.video-link:hover{background:rgba(255,255,255,.14)}
+.video-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+.lbl{font-size:20px;font-weight:400;margin-top:40px}
+.txt{font-size:20px;font-weight:400;margin-top:12px;line-height:1.6;word-break:keep-all}
+.lbl + .row{margin-top:18px}
+
+.stage{font-size:20px;font-weight:800;text-align:center;margin-top:96px;padding-bottom:30px;position:relative}
+.stage.is-collapsible{cursor:pointer}
+.stage::after{content:"";position:absolute;left:50%;bottom:6px;width:11px;height:11px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateX(-50%) rotate(45deg)}
+.stage + .row,.stage + .lbl{margin-top:0}
+
+.row{display:flex;gap:calc(var(--gap)*1px*var(--k));overflow-x:auto;scrollbar-width:thin;margin-top:24px;align-items:center;padding-bottom:4px}
+.stage-panel-inner .row{gap:10px}
+.row img{flex:none;width:calc(var(--w)*1px*var(--k));height:calc(var(--h)*1px*var(--k));object-fit:cover}
+.stage + .row{margin-top:18px}
+
+@media (max-width:1200px){:root{--k:.78}}
+@media (max-width:900px){:root{--k:.6}.title .y,.title h2{font-size:30px}}
+@media (min-width:721px) and (max-width:1024px){
+  :root{--k:.72;--padx:clamp(28px,5vw,48px)}
+  .top-nav{height:64px;background:rgba(0,0,0,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .top-nav-inner{padding:0 24px;gap:20px}
+  .top-nav a,.top-nav button{font-size:14px}
+  .top-nav-links{gap:18px}
+  .film .hero{width:100%;height:500px;object-position:center top}
+  .film .shade,#rps .shade,#chayeon .shade,#mountain .shade,#vampire .shade,#bread .shade,#tree .shade{
+    top:280px;
+    background:linear-gradient(to bottom,transparent 0,var(--tone) 220px,var(--tone) 100%);
+  }
+  .film .inner{max-width:none;padding:420px var(--padx) 64px}
+  .title .y,.title h2{font-size:28px}
+  .role{gap:20px;font-size:17px}
+  .tags li,.lbl,.txt{font-size:17px}
+  .tags-status{font-size:17px}
+  .video-link{padding:7px 12px;font-size:14px}
+  .stage{margin-top:72px;font-size:18px}
+}
+@media (max-width:720px){
+  :root{--k:1;--padx:20px}
+  .top-nav{height:56px;background:rgba(0,0,0,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .top-nav-inner{padding:0 12px;gap:8px}
+  .top-nav a,.top-nav button{font-size:11px}
+  .top-nav-links{gap:6px}
+  .film .hero{width:100%;height:330px;object-position:center top}
+  .film .shade{top:260px}
+  #rps .shade{top:10px}
+  #chayeon .shade{top:130px}
+  #bread .shade{top:-100px}
+  #tree .shade{top:-100px}
+  #vampire .shade{top:-140px}
+  #mountain .shade{top:30px}
+  .film .inner{max-width:none;padding:290px var(--padx) 48px}
+  .title{gap:8px 12px}
+  .title .y,.title h2{font-size:22px}
+  .title .k{font-size:14px}
+  .role{gap:8px 14px;margin-top:18px;font-size:14px}
+  .tags{gap:8px;margin-top:16px}
+  .tags li{padding:5px 10px;font-size:13px}
+  .tags-status-row{gap:8px;margin-top:16px}
+  .tags-status-row .tags{margin-top:0}
+  .tags-status{font-size:13px}
+  .tree-actions{gap:8px;margin-top:16px}
+  .tree-actions .tags{margin-top:0}
+  .video-link{padding:5px 10px;font-size:13px}
+  .lbl{margin-top:28px;font-size:14px}
+  .txt{margin-top:8px;font-size:14px;line-height:1.75}
+  .stage{margin-top:54px;padding-bottom:24px;font-size:15px}
+  .row{gap:10px;margin-top:16px;margin-right:-20px;padding-right:20px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .row img{width:min(78vw,520px);height:auto;aspect-ratio:var(--w,16)/var(--h,10);scroll-snap-align:start}
+  .stage-panel-inner .row{margin-right:-20px}
+  .stage-panel-inner>.row:first-child{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stage-panel,.top-nav-submenu{transition:none}
+  body>.top-nav a,body>.top-nav button,.film .title>*,.film .role>*,.film .tags li,.film .tags-status,.film .video-link,.film .inner>.lbl,.film .inner>.txt,.page-footer .back-to-top{animation:none}
+}
+</style>
+<link rel="stylesheet" href="../page-transition.css">
+</head>
+<body id="top">
+<nav class="top-nav" aria-label="Main navigation">
+  <div class="top-nav-inner">
+    <a href="../index.html">MY PORTFOLIO</a>
+    <ul class="top-nav-links">
+      <li class="nav-uiux">
+        <button type="button" aria-haspopup="true">UI/UX Design</button>
+        <ul class="top-nav-submenu">
+          <li><a href="../UIUX/3Dinteriorweb/spacing.html">Mobile</a></li>
+          <li><a href="../UIUX/musicaiweb/wave.html">Website</a></li>
+        </ul>
+      </li>
+      <li><a href="../sns.html">BLOG / SNS</a></li>
+      <li><a href="#rps">Film</a></li>
+      <li><a href="../works.html">Content</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+
+<section class="film" id="rps" style="--hh:771px;--ty:599px;--otop:445px;--tone:#6F7F72">
+  <img class="hero" src="./가위바위보의왕/가위바위보의 왕.png" alt="가위바위보의 왕 대표 이미지">
+  <div class="shade"></div>
+  <div class="inner">
+    <header class="title"><span class="y">2026</span><h2>가위바위보의 왕</h2><span class="k">단편영화</span></header>
+    <p class="role"><b>역할</b><span>각본/연출/감독</span><b>참여도</b><span>100%</span></p>
+    <div class="tags-status-row">
+      <ul class="tags"><li>성장 드라마</li><li>코미디</li></ul>
+      <span class="tags-status">배급사와 계약 중</span>
+    </div>
+    <h3 class="lbl">로그라인</h3>
+    <p class="txt">하교 후 가위바위보 내기를 하는 김우주와 친구들. 하지만 번번이 패배하는 우주를 안타깝게 여긴 하한우는 우주를 가위바위보의 왕으로 만들기 위해 특별한 훈련을 시작한다!</p>
+    <h3 class="lbl">느낀점</h3>
+    <p class="txt">연출 감독으로서 시나리오 작성부터 스태프 구성, 스토리보드 제작, 예산 계획, 촬영 진행까지 작품 제작 전반을 총괄했습니다. 아역 배우들과 직접 소통하며 대본 리딩을 진행하고, 스태프들과 밤낮없이 회의를 거듭하며 총 4일간의 촬영을 준비하고 이끌었습니다. 촬영이 끝난 이후에도 편집, 색보정, 음향 편집, CG 작업 등 후반 작업 전반에 참여하며 스태프들과 끊임없이 소통했고, 약 1년에 걸쳐 작품을 완성해 나갔습니다. 제작 과정의 모든 순간이 순탄하지만은 않았습니다. 때로는 포기하고 싶거나 적당한 선에서 마무리하고 싶은 순간도 있었지만, 더 나은 작품을 만들고 싶다는 욕심과 오랜 시간 믿고 함께해 준 스태프들의 노고에 보답하고 싶다는 마음으로 끝까지 최선을 다했습니다. 무엇보다 이 작품을 통해 많은 사람에게 조건 없는 도움과 응원을 받으며 마음이 따뜻해지는 경험을 했습니다. 각자의 시간과 노력을 기꺼이 내어주고, 더 좋은 작품을 만들기 위해 함께 고민하고 힘을 보태준 사람들 덕분에 혼자서는 결코 완성할 수 없었던 작품을 만들어 낼 수 있었습니다. 그 과정에서 누군가에게 받은 도움과 마음이 얼마나 큰 힘이 되는지 깨달았고, 저 역시 앞으로 다른 사람에게 기꺼이 도움을 건네고 감사한 마음을 행동으로 전할 수 있는 사람으로 성장하고 싶다는 생각을 하게 되었습니다. 그렇게 오랜 시간과 수많은 사람의 마음을 모아 완성한 작품이기에, 지금까지 작업한 작품 중 가장 큰 애착이 가고 오래도록 소중하게 간직할 작품으로 남았습니다.</p>
+    <h2 class="stage"><button class="stage-toggle" type="button" aria-expanded="false" aria-controls="rps-preproduction">Pre-production</button></h2>
+    <div id="rps-preproduction" class="stage-panel" aria-hidden="true" inert>
+      <div class="stage-panel-inner">
+    <h3 class="lbl">스토리보드 (부분)</h3><div class="row " style="--gap:46px"><img src="./가위바위보의왕/sb1.png" alt="스토리보드 1" loading="lazy" style="--w:354;--h:501"><img src="./가위바위보의왕/sb2.png" alt="스토리보드 2" loading="lazy" style="--w:357;--h:505"><img src="./가위바위보의왕/sb3.png" alt="스토리보드 3" loading="lazy" style="--w:355;--h:502"><img src="./가위바위보의왕/sb4.png" alt="스토리보드 4" loading="lazy" style="--w:373;--h:502"><img src="./가위바위보의왕/sb5.png" alt="스토리보드 5" loading="lazy" style="--w:378;--h:502"><img src="./가위바위보의왕/sb6.png" alt="스토리보드 6" loading="lazy" style="--w:377;--h:501"></div><h3 class="lbl">로케이션 레퍼런스</h3><div class="row " style="--gap:35px"><img src="./가위바위보의왕/reference1.png" alt="레퍼런스 1" loading="lazy" style="--w:988;--h:483"><img src="./가위바위보의왕/reference2.png" alt="레퍼런스 2" loading="lazy" style="--w:928;--h:482"><img src="./가위바위보의왕/reference3.png" alt="레퍼런스 3" loading="lazy" style="--w:914;--h:475"></div><h3 class="lbl">일촬표 (일부)</h3><div class="row " style="--gap:30px"><img src="./가위바위보의왕/timeline1.png" alt="일촬표 1" loading="lazy" style="--w:675;--h:482"><img src="./가위바위보의왕/timeline2.png" alt="일촬표 2" loading="lazy" style="--w:769;--h:482"><img src="./가위바위보의왕/timeline3.png" alt="일촬표 3" loading="lazy" style="--w:680;--h:483"></div>
+      </div>
+    </div>
+    <h2 class="stage">Production</h2>
+    <div class="row " style="--gap:9px"><img src="./가위바위보의왕/bts1.jpg" alt="촬영 현장 1" loading="lazy" style="--w:293;--h:220"><img src="./가위바위보의왕/bts2.jpg" alt="촬영 현장 2" loading="lazy" style="--w:387;--h:218"><img src="./가위바위보의왕/bts3.jpg" alt="촬영 현장 3" loading="lazy" style="--w:293;--h:220"><img src="./가위바위보의왕/bts4.jpg" alt="촬영 현장 4" loading="lazy" style="--w:391;--h:220"></div>
+    <h2 class="stage">Outcome</h2>
+    <div class="row " style="--gap:8px"><img src="./가위바위보의왕/stillcut1.jpg" alt="스틸컷 1" loading="lazy" style="--w:789;--h:416"><img src="./가위바위보의왕/stillcut2.jpg" alt="스틸컷 2" loading="lazy" style="--w:739;--h:416"><img src="./가위바위보의왕/stillcut3.jpg" alt="스틸컷 3" loading="lazy" style="--w:739;--h:416"><img src="./가위바위보의왕/stillcut4.jpg" alt="스틸컷 4" loading="lazy" style="--w:740;--h:416"></div>
+  </div>
+</section>
+
+<section class="film" id="chayeon" style="--hh:757px;--ty:639px;--otop:549px;--tone:#474747;--shade:linear-gradient(to bottom,#38383800 0,#474747 190px,#474747 100%)">
+  <img class="hero" src="./차연/차연.png" alt="차연 대표 이미지">
+  <div class="shade"></div>
+  <div class="inner">
+    <header class="title"><span class="y">2026</span><h2>차연</h2><span class="k">단편영화</span></header>
+    <p class="role"><b>역할</b><span>메인PD</span><b>참여도</b><span>100%</span></p>
+    <div class="tags-status-row">
+      <ul class="tags"><li>드라마</li><li>판타지</li></ul>
+      <span class="tags-status">배급사와 계약 중</span>
+    </div>
+    <h3 class="lbl">로그라인</h3>
+    <p class="txt">삶과 죽음의 경계가 미끄러지는 순간, 미지의 존재가 그 틈에 무거운 박자로 스민다.</p>
+    <h3 class="lbl">느낀점</h3>
+    <p class="txt">메인 제작 PD로 참여하여 작품이 완성되기까지 필요한 제작 실무 전반을 총괄했습니다. 촬영 장소 섭외부터 배우 오디션 준비, 예산 편성 및 관리, 스태프 운영, 촬영에 필요한 물품의 준비와 구매까지 작품 제작에 필요한 현실적인 요소들을 책임졌습니다. 총 3일간의 촬영 동안 스태프와 배우 관리, 식사 및 물품 관리, 예산과 촬영 장소 관리 등 현장 운영 전반을 담당했으며, 촬영이 종료된 이후에도 예산 정산과 지출 내역을 정리하며 제작 업무를 마무리했습니다. 제작 PD로 활동하며 가장 어려웠던 부분은 예산과 스태프 관리였습니다. 한정된 예산을 정확하고 세밀하게, 동시에 효율적으로 운용해야 했으며, 작은 실수 하나가 전체 제작 과정에 큰 영향을 미칠 수 있다는 점을 체감했습니다. 또한 다양한 부서의 스태프들과 소통하고 각자의 필요를 파악해 적절히 지원하기 위해서는 현장에 대한 이해와 각 부서의 업무에 대한 이해가 중요하다는 것을 배웠습니다. 이러한 경험을 통해 단순한 일정 및 자원 관리를 넘어, 사람과 현장을 이해하고 상황에 유연하게 대처하는 소통 능력과 문제 해결 능력을 기를 수 있었습니다.</p>
+    <h2 class="stage">Pre-production</h2>
+    <h3 class="lbl">부분 회의록</h3><div class="row " style="--gap:33px"><img src="./차연/meeting1.png" alt="회의록 1" loading="lazy" style="--w:431;--h:612"><img src="./차연/meeting2.png" alt="회의록 2" loading="lazy" style="--w:435;--h:614"></div><h3 class="lbl">일촬표 (일부)</h3><div class="row " style="--gap:29px"><img src="./차연/timeline1.png" alt="일촬표 1" loading="lazy" style="--w:757;--h:372"><img src="./차연/timeline2.png" alt="일촬표 2" loading="lazy" style="--w:1042;--h:373"><img src="./차연/timeline3.png" alt="일촬표 3" loading="lazy" style="--w:844;--h:373"></div><h3 class="lbl">그 외</h3><div class="row " style="--gap:0px"><img src="./차연/eat.png" alt="식사 관련 자료" loading="lazy" style="--w:1353;--h:327"></div><div class="row " style="--gap:28px"><img src="./차연/bipum.png" alt="소품 리스트" loading="lazy" style="--w:568;--h:546"><img src="./차연/money.png" alt="예산 자료" loading="lazy" style="--w:759;--h:547"></div>
+    <h2 class="stage">Production</h2>
+    <div class="row " style="--gap:25px"><img src="./차연/bts1.jpg" alt="촬영 현장 1" loading="lazy" style="--w:525;--h:394"><img src="./차연/bts2.jpg" alt="촬영 현장 2" loading="lazy" style="--w:526;--h:394"><img src="./차연/bts3.jpg" alt="촬영 현장 3" loading="lazy" style="--w:526;--h:394"><img src="./차연/bts4.jpg" alt="촬영 현장 4" loading="lazy" style="--w:525;--h:394"></div>
+    <h2 class="stage">Outcome</h2>
+    <div class="row " style="--gap:16px"><img src="./차연/stillcut1.png" alt="스틸컷 1" loading="lazy" style="--w:663;--h:373"><img src="./차연/stillcut2.png" alt="스틸컷 2" loading="lazy" style="--w:663;--h:372"></div>
+  </div>
+</section>
+
+<section class="film" id="mountain" style="--hh:705px;--ty:460px;--otop:382px;--tone:#242d3e;--shade:linear-gradient(to bottom,#242d3e00 0,#242d3e 130px,#242d3e 100%)">
+  <img class="hero" src="./황금산도식후경/황금산도식후경.png" alt="황금산도 식후경 대표 이미지">
+  <div class="shade"></div>
+  <div class="inner">
+    <header class="title"><span class="y">2026</span><h2>황금산도 식후경</h2><span class="k">단편영화</span></header>
+    <p class="role"><b>역할</b><span>조연출</span><b>참여도</b><span>100%</span></p>
+    <div class="tags-status-row">
+      <ul class="tags"><li>성장 드라마</li><li>코미디</li></ul>
+      <span class="tags-status">배급사와 계약 중</span>
+    </div>
+    <h3 class="lbl">로그라인</h3>
+    <p class="txt">입대를 앞둔 22살 김기웅이 기묘한 예지몽을 따라 산에 오르며 뜻밖의 위로를 만난다.</p>
+    <h3 class="lbl">느낀점</h3>
+    <p class="txt">조연출(조감독)로 참여하며 영화의 이야기를 완성하기 위해 감독과 긴밀하게 소통하고 협력하는 경험을 했습니다. 시나리오 작성과 수정 과정부터 이야기를 시각적으로 구현하기 위한 연출 방향 논의, 스토리보드 구상, 스태프 및 배우 관리까지 폭넓은 업무를 담당했습니다. 총 6일간의 촬영을 준비하며 시나리오를 깊이 있게 분석하고, 감독의 의도를 이해하며 더욱 완성도 높은 이야기로 발전시킬 수 있도록 함께 고민했습니다. 조연출 업무를 통해 가장 크게 깨달은 것은 소통의 중요성이었습니다. 감독의 의도와 이야기를 스태프와 배우들에게 정확하게 전달하는 일은 생각보다 쉽지 않았습니다. 어떤 단어를 선택하고, 어떤 방식으로 정보를 전달하느냐에 따라 현장의 이해도와 작업의 방향이 달라질 수 있었습니다. 특히 작은 소통의 오류가 현장에서 큰 실수로 이어질 수 있다는 점을 경험하며, 정확하고 신중하게 의사를 전달하는 방법을 배웠습니다. 또한 다양한 관점과 의견을 가진 스태프들의 생각을 수렴해 더 나은 아이디어로 발전시키고, 의견 충돌이 발생했을 때 서로의 입장을 조율하며 합의점을 찾아가는 경험을 했습니다. 이를 통해 단순히 감독의 지시를 전달하는 역할을 넘어, 여러 사람의 생각을 하나로 모으고 작품의 완성도를 높이는 조연출의 역할을 이해할 수 있었습니다.</p>
+    <h2 class="stage">Pre-production</h2>
+    <h3 class="lbl">스토리보드</h3><div class="row " style="--gap:24px"><img src="./황금산도식후경/sb1.png" alt="스토리보드 1" loading="lazy" style="--w:414;--h:587"><img src="./황금산도식후경/sb2.png" alt="스토리보드 2" loading="lazy" style="--w:427;--h:587"><img src="./황금산도식후경/sb3.png" alt="스토리보드 3" loading="lazy" style="--w:416;--h:587"><img src="./황금산도식후경/sb4.png" alt="스토리보드 4" loading="lazy" style="--w:420;--h:587"></div><h3 class="lbl">회의록 (일부)</h3><div class="row " style="--gap:36px"><img src="./황금산도식후경/meeting.png" alt="회의록 1" loading="lazy" style="--w:443;--h:622"><img src="./황금산도식후경/meeting2.png" alt="회의록 2" loading="lazy" style="--w:451;--h:622"></div><h3 class="lbl">일촬표 (일부)</h3><div class="row " style="--gap:25px"><img src="./황금산도식후경/timeline1.png" alt="일촬표 1" loading="lazy" style="--w:1040;--h:447"><img src="./황금산도식후경/timeline2.png" alt="일촬표 2" loading="lazy" style="--w:1104;--h:450"></div>
+    <h2 class="stage">Production</h2>
+    <div class="row " style="--gap:10px"><img src="./황금산도식후경/KakaoTalk_20261130_164704216.jpg" alt="촬영 현장 1" loading="lazy" style="--w:371;--h:278"><img src="./황금산도식후경/KakaoTalk_20261130_164704216_01.jpg" alt="촬영 현장 2" loading="lazy" style="--w:209;--h:278"><img src="./황금산도식후경/KakaoTalk_20261130_164704216_02.jpg" alt="촬영 현장 3" loading="lazy" style="--w:370;--h:277"><img src="./황금산도식후경/KakaoTalk_20261130_164704216_03.jpg" alt="촬영 현장 4" loading="lazy" style="--w:370;--h:277"></div>
+    <h2 class="stage">Outcome</h2>
+    <div class="row " style="--gap:15px"><img src="./황금산도식후경/stillcut1.png" alt="스틸컷 1" loading="lazy" style="--w:606;--h:258"><img src="./황금산도식후경/stillcut2.png" alt="스틸컷 2" loading="lazy" style="--w:607;--h:258"><img src="./황금산도식후경/stillcut3.png" alt="스틸컷 3" loading="lazy" style="--w:606;--h:258"><img src="./황금산도식후경/stillcut4.png" alt="스틸컷 4" loading="lazy" style="--w:607;--h:258"></div>
+  </div>
+</section>
+
+<section class="film" id="vampire" style="--hh:831px;--ty:602px;--otop:360px;--tone:#425568;--shade:linear-gradient(to bottom,#425568 0,#425568 190px,#425568 100%)">
+  <img class="hero" src="./뱀시/뱀시.png" alt="Vampire City 대표 이미지">
+  <div class="shade"></div>
+  <div class="inner">
+    <header class="title"><span class="y">2026</span><h2>Vampire City</h2><span class="k">단편영화</span></header>
+    <p class="role"><b>역할</b><span>메인PD</span><b>참여도</b><span>100%</span></p>
+    <div class="tree-actions">
+      <ul class="tags"><li>스릴러</li><li>블랙코미디</li></ul>
+      <a class="video-link" href="https://www.youtube.com/watch?v=hrwtaKJA7e4" target="_blank" rel="noopener noreferrer">영상 보러 가기</a>
+    </div>
+    <h3 class="lbl">로그라인</h3>
+    <p class="txt">고립된 삶을 살아가는 편의점 야간 근무자 민수. 새로운 동료 소희에게서 잊고 있던 희망을 느낀다.</p>
+    <h3 class="lbl">느낀점</h3>
+    <p class="txt">메인 제작 PD로 참여한 이번 작품에서는 처음으로 영화를 연출하는 감독과 함께하며 이전보다 더 큰 책임감을 가지고 제작 전반을 이끌었습니다. 시나리오 구성부터 촬영 장소 섭외 및 대관, 배우 섭외, 예산 관리, 스태프 구성 및 관리, 배우 관리, 촬영에 필요한 물품 준비와 구매까지 영화 제작에 필요한 전반적인 과정을 총괄했습니다. 이번 프로젝트에서 가장 의미 있었던 경험은 기존에 함께 작업했던 일부 스태프를 제외하고, 대부분 처음 만나는 사람들과 하나의 팀을 이루어 호흡을 맞췄다는 점입니다. 새로운 사람들과 함께 일하기 위해서는 기존의 방식에 익숙해지는 것만큼 서로를 이해하고 새로운 관계를 만들어 가는 과정이 중요했습니다. 자신의 의견을 주저하지 않고 전달하는 방법부터 낯선 사람들과 자연스럽게 소통하는 방법, 각자의 역할에 맞춰 호흡을 맞추는 방법까지 다양한 부분에서 새로운 고민과 시행착오를 겪었습니다. 또한 좋은 작업 분위기를 만들기 위해 먼저 다가가고, 의견 충돌이 발생했을 때 서로의 입장을 이해하며 해결점을 찾아가는 과정도 경험했습니다. 이미 여러 차례 경험했던 제작 업무였지만, 함께하는 사람들이 달라지면 소통하는 방식과 팀을 이끌어 가는 방법 역시 달라져야 한다는 사실을 깨달았습니다. 생각보다 쉽지 않은 과정이었지만, 새로운 사람들과 하나의 목표를 향해 협력하고 작품을 완성해 나가는 과정에서 큰 즐거움과 만족감을 느낄 수 있었습니다. 이번 경험은 익숙한 사람들과의 협업을 넘어, 새로운 사람들과 관계를 형성하고 함께 성장하는 것의 가치를 깨닫게 해주었습니다. 이를 계기로 앞으로도 더욱 다양한 사람들과 새로운 작품을 만들어 나가고 싶다는 목표를 갖게 되었습니다.</p>
+    <h2 class="stage">Pre-production</h2>
+    <h3 class="lbl">가예산표</h3><div class="row " style="--gap:30px"><img src="./뱀시/가예산1.png" alt="가예산표 1" loading="lazy" style="--w:561;--h:499"><img src="./뱀시/가예산2.png" alt="가예산표 2" loading="lazy" style="--w:559;--h:224"></div><h3 class="lbl">일촬표 (일부)</h3><div class="row " style="--gap:0px"><img src="./뱀시/timeline1.png" alt="일촬표" loading="lazy" style="--w:1072;--h:798"></div><h3 class="lbl">그 외</h3><div class="row " style="--gap:27px"><img src="./뱀시/data.png" alt="자료" loading="lazy" style="--w:787;--h:298"><img src="./뱀시/식사표.png" alt="식사표" loading="lazy" style="--w:516;--h:298"></div>
+    <h2 class="stage">Production</h2>
+    <div class="row " style="--gap:16px"><img src="./뱀시/bts1.jpg" alt="촬영 현장 1" loading="lazy" style="--w:320;--h:238"><img src="./뱀시/bts2.jpg" alt="촬영 현장 2" loading="lazy" style="--w:320;--h:238"><img src="./뱀시/bts3.jpg" alt="촬영 현장 3" loading="lazy" style="--w:320;--h:238"><img src="./뱀시/bts4.jpg" alt="촬영 현장 4" loading="lazy" style="--w:320;--h:238"></div>
+    <h2 class="stage">Outcome</h2>
+    <div class="row " style="--gap:23px"><img src="./뱀시/stillcut1.png" alt="스틸컷 1" loading="lazy" style="--w:440;--h:220"><img src="./뱀시/stillcut2.png" alt="스틸컷 2" loading="lazy" style="--w:448;--h:223"><img src="./뱀시/stillcut3.png" alt="스틸컷 3" loading="lazy" style="--w:448;--h:223"><img src="./뱀시/stillcut4.png" alt="스틸컷 4" loading="lazy" style="--w:449;--h:224"></div>
+  </div>
+</section>
+
+<section class="film" id="bread" style="--hh:816px;--ty:569px;--otop:379px;--tone:#3a1f22;--shade:#371715;--shade:linear-gradient(to bottom,#371715 0,#371715 190px,#371715 100%)">
+  <img class="hero" src="./빵도둑/bread2.png">
+  <div class="shade"></div>
+  <div class="inner">
+    <header class="title"><span class="y">2025</span><h2>빵도둑</h2><span class="k">단편영화</span></header>
+    <p class="role"><b>역할</b><span>각본/연출/편집</span><b>참여도</b><span>100%</span></p>
+    <ul class="tags"><li>코미디</li><li>추리</li></ul>
+    <h3 class="lbl">로그라인</h3>
+    <p class="txt">아껴 먹기 위한 빵이 냉장고에서 사라졌다. 이 빵을 훔친 사람은?</p>
+    <h3 class="lbl">느낀점</h3>
+    <p class="txt">조연출로 참여하며 감독과 함께 시나리오 전반의 작성과 수정 작업을 진행했습니다. 감독이 전달하고자 하는
+이야기를 더욱 효과적으로 표현하는 방법과 이를 영상으로 구현할 수 있는 최선의 연출 방식을 함께 고민했습니다. 이외에도 스태프 관리, 일일 촬영 계획 수립, 배우 오디션 및 섭외 등 제작과 촬영 준비 전반을 담당하며 총 3일간의 촬영을 성공적으로 마무리하기 위해 노력했습니다. 이번 경험을 통해 가장 크게 배운 것은 촬영 현장에서 시간과 완성도 사이의 균형을 맞추는 일의 중요성이었습니다. 촉박한 촬영 일정으로 인해 시간이 부족해지자, 정해진 시간 안에 모든 촬영을 마쳐야 한다는 생각에 팀원들을 재촉하게 되었습니다.
+처음에는 모두가 상황을 이해하고 따라주었지만, 시간이 부족하더라도 영상의 완성도를 위해 충분한 시간을 들여 촬영해야 한다는 촬영감독과 의견 충돌을 겪기도 했습니다. 이후 편집 과정에서 당시의 촬영을 되돌아보며, 일부 장면에서 시간에 쫓기기보다 조금 더 여유를 갖고 완성도에 집중했다면 더 좋은 작품을 만들 수 있지 않았을까 하는 아쉬움이 남았습니다. 이 경험을 통해 단순히 정해진 시간 안에 촬영을 끝내는 것보다, 제한된 시간 속에서도 작품의 완성도를 지켜내는 것이 중요하다는 사실을 깨달았습니다. 이를 계기로
+이후 촬영에서는 시간과 완성도 사이의 균형을 고민하고, 상황에 따라 우선순위를 조정하며 효율적으로 현장을 운영하는 방법을 배울 수 있었습니다. 시행착오를 통해 얻은 경험은 이후 더 나은 작품을 만들어 나가는 밑거름이 되었습니다.</p>
+    <h2 class="stage">Pre-production</h2>
+    <h3 class="lbl">스토리보드</h3><div class="row " style="--gap:40px"><img src="./빵도둑/sb1.png"><img src="./빵도둑/sb2.png" alt="스토리보드 2" loading="lazy" style="--w:492;--h:696"><img src="./빵도둑/sb3.png" alt="스토리보드 3" loading="lazy" style="--w:490;--h:692"><img src="./빵도둑/sb4.png" alt="스토리보드 4" loading="lazy" style="--w:490;--h:694"><img src="./빵도둑/sb5.png" alt="스토리보드 5" loading="lazy" style="--w:521;--h:694"><img src="./빵도둑/sb6.png" alt="스토리보드 6" loading="lazy" style="--w:524;--h:697"></div><h3 class="lbl">부감도</h3><div class="row " style="--gap:40px"><img src="./빵도둑/bugam1.png" alt="부감도 1" loading="lazy" style="--w:616;--h:346"><img src="./빵도둑/bugam2.png" alt="부감도 2" loading="lazy" style="--w:616;--h:345"><img src="./빵도둑/bugam3.png" alt="부감도 3" loading="lazy" style="--w:615;--h:345"><img src="./빵도둑/bugam4.png" alt="부감도 4" loading="lazy" style="--w:616;--h:344"><img src="./빵도둑/bugam5.png" alt="부감도 5" loading="lazy" style="--w:615;--h:344"></div><h3 class="lbl">일촬표</h3><div class="row " style="--gap:22px"><img src="./빵도둑/timeline.png" alt="일촬표 1" loading="lazy" style="--w:889;--h:405"><img src="./빵도둑/timeline2.png" alt="일촬표 2" loading="lazy" style="--w:790;--h:400"><img src="./빵도둑/timeline3.png" alt="일촬표 3" loading="lazy" style="--w:790;--h:397"></div>
+    <h2 class="stage">Production</h2>
+    <div class="row " style="--gap:3px"><img src="./빵도둑/bts1.jpg" alt="촬영 현장 1" loading="lazy" style="--w:357;--h:201"><img src="./빵도둑/bts2.jpg" alt="촬영 현장 2" loading="lazy" style="--w:358;--h:201"><img src="./빵도둑/bts3.jpg" alt="촬영 현장 3" loading="lazy" style="--w:357;--h:201"><img src="./빵도둑/bts4.jpg" alt="촬영 현장 4" loading="lazy" style="--w:268;--h:201"></div>
+    <h2 class="stage">Outcome</h2>
+    <div class="row " style="--gap:28px"><img src="./빵도둑/stillcut1.png" alt="스틸컷 1" loading="lazy" style="--w:514;--h:289"><img src="./빵도둑/stillcut2.png" alt="스틸컷 2" loading="lazy" style="--w:514;--h:289"><img src="./빵도둑/stillcut3.png" alt="스틸컷 3" loading="lazy" style="--w:515;--h:290"><img src="./빵도둑/stillcut4.png" alt="스틸컷 4" loading="lazy" style="--w:513;--h:289"></div>
+  </div>
+</section>
+
+<section class="film" id="tree" style="--hh:816px;--ty:569px;--otop:379px;--tone:#8A785F;--shade:linear-gradient(to bottom,#8A785F 0,#8A785F 190px,#8A785F 100%);color:#fff">
+  <img class="hero" src="./물푸레나무/물푸레나무.png" alt="tree 대표 이미지">
+  <div class="shade"></div>
+  <div class="inner">
+    <header class="title"><span class="y">2025</span><h2>물푸레나무</h2><span class="k">단편영화</span></header>
+    <p class="role"><b>역할</b><span>조연출</span><b>참여도</b><span>100%</span></p>
+    <div class="tree-actions">
+      <ul class="tags"><li>드라마</li></ul>
+      <a class="video-link" href="https://www.youtube.com/watch?v=6gmcvzx03s0" target="_blank" rel="noopener noreferrer">영상 보러 가기</a>
+    </div>
+    <h3 class="lbl">로그라인</h3>
+    <p class="txt">파도와 숨소리가 뒤섞이는 어느날, 한강에서 그림을 그리던 유연의 붓끝에 한 사람이 걸린다. 낯선 이와의 짧은 만남이 유연의 그림과 일상에 잔잔한 파문을 일으킨다</p>
+    <h3 class="lbl">느낀점</h3>
+    <p class="txt">처음으로 규모가 큰 프로젝트의 연출을 맡아 시나리오 작성 및 수정부터 배우와 촬영 장소 섭외, 스태프 구성, 촬영 계획 수립, 예산 관리까지 작품 제작 전반을 총괄했습니다. 처음으로 많은 사람들을 이끌어야 하는 리더의 역할을 맡게 되면서 큰 책임감과 부담을 느꼈지만, 동시에 제가 생각하는 좋은 리더의 기준을 세우는 중요한 경험이 되었습니다. 당시에는 많은 사람들을 이끌어 본 경험이 부족해 무엇을 먼저 해야 할지 몰라 우왕좌왕했고, 중요한 순간마다 확신을 갖지 못한 채 우유부단하게 행동하기도 했습니다. 그 과정에서 리더가 흔들리면 팀 전체의 방향성도 흔들릴 수 있다는 사실을 깨달았습니다. 리더는 단순히 팀원들의 의견을 기다리거나 의지하는 사람이 아니라, 먼저 한 발 앞서 나아가 방향을 제시하고 필요한 것을 명확하게 요청하며 다음 단계로 나아갈 수 있도록 이끄는 사람이어야 했습니다. 때로는 불확실한 상황에서도 결정을 내리고 책임지는 용기가 필요하다는 것을 배웠습니다. 이 경험은 이후 다른 연출작인 〈가위바위보의 왕〉을 연출하는 데 중요한 밑거름이 되었습니다. 이전 프로젝트에서 겪었던 시행착오를 바탕으로 더욱 확신을 가지고 팀을 이끌 수 있었으며, 팀원들과 명확하게 소통하고 주도적으로 현장을 운영하며 한층 더 완성도 높은 작품을 만들어 나갈 수 있었습니다. 처음으로 리더의 역할을 경험하며 겪었던 어려움은 저만의 연출 방식과 리더십을 만들어 가는 출발점이 되었습니다.</p>
+    <h2 class="stage">Pre-production</h2>
+    <h3 class="lbl">스토리보드</h3><div class="row " style="--gap:40px"><img src="./물푸레나무/sb1.png"><img src="./물푸레나무/sb2.png" alt="스토리보드 2" loading="lazy" style="--w:492;--h:696"><img src="./물푸레나무/sb3.png" alt="스토리보드 3" loading="lazy" style="--w:490;--h:692"><img src="./물푸레나무/sb4.png" alt="스토리보드 4" loading="lazy" style="--w:490;--h:694"><img src="./물푸레나무/sb5.png" alt="스토리보드 5" loading="lazy" style="--w:521;--h:694"><img src="./물푸레나무/sb6.png" alt="스토리보드 6" loading="lazy" style="--w:524;--h:697"></div>
+    <h2 class="stage">Production</h2>
+    <div class="row " style="--gap:3px"><img src="./물푸레나무/bts1.jpg" alt="촬영 현장 1" loading="lazy" style="--w:357;--h:201"><img src="./물푸레나무/bts2.jpg" alt="촬영 현장 2" loading="lazy" style="--w:358;--h:201"><img src="./물푸레나무/bts3.jpg" alt="촬영 현장 3" loading="lazy" style="--w:357;--h:201"><img src="./물푸레나무/bts4.jpg" alt="촬영 현장 4" loading="lazy" style="--w:268;--h:201"></div>
+    <h2 class="stage">Outcome</h2>
+    <div class="row " style="--gap:28px"><img src="./물푸레나무/stillcut1.png" alt="스틸컷 1" loading="lazy" style="--w:514;--h:289"><img src="./물푸레나무/stillcut2.png" alt="스틸컷 2" loading="lazy" style="--w:514;--h:289"><img src="./물푸레나무/stillcut3.png" alt="스틸컷 3" loading="lazy" style="--w:515;--h:290"><img src="./물푸레나무/stillcut4.png" alt="스틸컷 4" loading="lazy" style="--w:513;--h:289"></div>
+  </div>
+</section>
+<footer class="page-footer"><div class="page-footer-inner"><a class="back-to-top" href="#top">TO THE TOP</a></div></footer>
+</main>
+
+<script>
+const collapsibleStageTitles = new Set(["Pre-production", "Production", "Outcome"]);
+
+document.querySelectorAll("#rps, #chayeon, #mountain, #vampire, #bread, #tree").forEach((section) => {
+  section.querySelectorAll(".stage").forEach((stage, index) => {
+    const title = stage.textContent.trim();
+    if (!collapsibleStageTitles.has(title)) return;
+
+    let toggle = stage.querySelector(".stage-toggle");
+    let panel;
+
+    if (toggle) {
+      panel = document.getElementById(toggle.getAttribute("aria-controls"));
+    } else {
+      toggle = document.createElement("button");
+      toggle.className = "stage-toggle";
+      toggle.type = "button";
+      toggle.textContent = title;
+      toggle.setAttribute("aria-expanded", "false");
+
+      panel = document.createElement("div");
+      panel.id = `${section.id}-stage-${index}`;
+      panel.className = "stage-panel";
+      panel.setAttribute("aria-hidden", "true");
+      panel.inert = true;
+      toggle.setAttribute("aria-controls", panel.id);
+
+      const panelInner = document.createElement("div");
+      panelInner.className = "stage-panel-inner";
+      let sibling = stage.nextElementSibling;
+      while (sibling && !sibling.classList.contains("stage")) {
+        const nextSibling = sibling.nextElementSibling;
+        panelInner.appendChild(sibling);
+        sibling = nextSibling;
+      }
+
+      panel.appendChild(panelInner);
+      stage.after(panel);
+      stage.replaceChildren(toggle);
+    }
+
+    if (!panel) throw new Error(`Missing panel for ${title}`);
+
+    stage.classList.add("is-collapsible");
+    const setExpanded = (expanded) => {
+      toggle.setAttribute("aria-expanded", String(expanded));
+      panel.classList.toggle("is-open", expanded);
+      panel.setAttribute("aria-hidden", String(!expanded));
+      panel.inert = !expanded;
+      stage.classList.toggle("is-expanded", expanded);
+    };
+
+    setExpanded(toggle.getAttribute("aria-expanded") === "true");
+    toggle.addEventListener("click", () => {
+      setExpanded(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    stage.addEventListener("click", (event) => {
+      if (event.target === stage) toggle.click();
+    });
+  });
+});
+</script>
+</body>
+</html>
