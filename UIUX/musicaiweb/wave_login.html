@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAVE - 로그인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.0/nanumbarungothic.css">
+<style>
+:root{
+  --bg-base:#160f15;
+  --orange:#ff7a1a;
+  --field:#2e3a5f;
+
+  /* 배경 이미지 (Figma 임시 URL, 7일 후 만료)
+     → 내보낸 이미지를 images/ 폴더에 저장하고 경로만 교체하세요 */
+  --img-bg-login: url("./background4.PNG");
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"NanumBarunGothic","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg-base);color:#fff;line-height:1.4;overflow-x:hidden
+}
+a{color:inherit;text-decoration:none}
+
+.login-page{
+  position:relative;min-height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 20px;
+}
+.login-bg{
+  position:absolute;left:0;right:0;top:-36px;bottom:-40px;
+  background:var(--img-bg-login) center/cover no-repeat;
+  filter:blur(18px);z-index:0;pointer-events:none
+}
+
+.login-box{position:relative;z-index:1;width:100%;max-width:694px;text-align:center}
+.login-box .slogan{font-size:48px;font-weight:700;white-space:nowrap}
+.login-box .slogan em{font-style:normal;color:var(--orange)}
+.login-box .welcome{font-size:48px;font-weight:700;margin-top:80px}
+.login-box .lead{font-size:24px;margin-top:62px}
+
+form{margin-top:48px}
+.field{
+  position:relative;display:block;width:calc(100% - 20px);height:80px;margin:0 auto 18px
+}
+.field svg{
+  position:absolute;left:38px;top:50%;width:41px;height:41px;transform:translateY(-50%);
+  fill:#fff;pointer-events:none
+}
+.field input{
+  width:100%;height:100%;border:3px solid #fff;border-radius:62px;
+  background:var(--field);color:#fff;font:inherit;font-size:30px;
+  padding:0 40px 0 105px
+}
+.field input::placeholder{color:#fff;opacity:1;font-size:14px}
+.field input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px #ff7a1a55}
+
+.btn-login{
+  display:block;width:307px;max-width:100%;height:60px;margin:50px auto 0;
+  border:0;border-radius:62px;background:var(--orange);color:#fff;
+  font:inherit;font: 16px;px;font-weight:700;cursor:pointer;transition:.2s
+}
+.btn-login:hover{background:#2E3A5F}
+.btn-login:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+.links{margin-top:36px;font-size:16px;display:grid;gap:20px}
+.links a{color:var(--orange)}
+.links a:hover{text-decoration:underline}
+
+@media (max-width:720px){
+  .login-page{padding:60px 20px}
+  .login-box .slogan{font-size:26px}
+  .login-box .welcome{font-size:28px;margin-top:40px}
+  .login-box .lead{font-size:18px;margin-top:28px}
+  .field{height:48px}
+  .field svg{left:24px;width:28px;height:28px}
+  .field input{font-size:16px;padding:0 20px 0 68px;border-width:2px}
+  .field input::placeholder{font-size:12px}
+  .btn-login{height:44px;font-size:12px;margin-top:32px}
+}
+</style>
+</head>
+<body>
+
+<main class="login-page">
+  <div class="login-bg"></div>
+
+  <div class="login-box">
+    <p class="slogan">YOUR SOUND, YOUR <em>WAVE</em></p>
+    <h1 class="welcome">WELCOME TO WAVE</h1>
+    <p class="lead">Turn your ideas into music</p>
+
+    <form action="./make.html" method="get">
+      <label class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-5.5 4.5-9 10-9s10 3.5 10 9z"/></svg>
+        <input type="email" name="email" placeholder="이메일을 적어주세요" autocomplete="email" required aria-label="이메일">
+      </label>
+      <label class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/></svg>
+        <input type="password" name="password" placeholder="비밀번호를 적어주세요" autocomplete="current-password" required aria-label="비밀번호">
+      </label>
+
+      <button class="btn-login" type="submit">로그인</button>
+    </form>
+
+    <div class="links">
+      <p>비밀번호를 잊으셨나요? <a href="#">비밀번호 찾기</a></p>
+      <p>회원이 아니신가요? <a href="#">회원가입 하기</a></p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

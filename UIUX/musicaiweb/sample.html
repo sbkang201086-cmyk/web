@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAVE</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap">
+  <style>
+/* 1rem = 디자인 기준 10px (기준 너비 1728px) */
+html { font-size: 10px; background: #000; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { color: #fff; font-family: "NanumBarunGothic", "나눔바른고딕", "Nanum Gothic", sans-serif; width: 100%; margin: 0 auto; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.page { position: relative; width: 100%; height: 1202px; overflow: hidden; }
+.page :is(header, h1, .search, nav, .slider, h2, .cats, .songs, footer) { position: absolute; }
+.bg { position: absolute; top: 0; left: 0; width: 100vw; height: 111.7rem; object-fit: cover; opacity: .5; }
+
+header { top: 0; left: 0; width: 100%; height: 14rem; background: #0a0f2dcc; }
+.header-content, .footer-content { position: absolute; top: 0; left: 50%; width: 172.8rem; height: 100%; transform: translateX(-50%); }
+h1 { left: 13.7rem; top: 4.2rem; font-size: 4.8rem; }
+.search { left: 31.5rem; top: 4.2rem; width: 45.2rem; height: 4.9rem; display: flex; align-items: center; gap: 1.3rem; padding-left: 1.5rem; border: 1px solid #fff; border-radius: 5rem; background: #0a0f2d; }
+.search img { width: 2.5rem; }
+.search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: 1.2rem; }
+.search input::placeholder { color: #fff; }
+.search:focus-within { outline: 2px solid #ff7a1a; }
+nav { left: 139.2rem; top: 5.5rem; font-size: 2.4rem; font-weight: 700; white-space: pre; }
+
+/* 앨범 슬라이더: 위치와 겹침 순서는 script.js에서 지정 */
+.slider { left: 50%; top: 19.5rem; width: 172.8rem; height: 34.7rem; transform: translateX(-50%); cursor: grab; touch-action: pan-y; user-select: none; }
+.slider.dragging { cursor: grabbing; }
+.card { position: absolute; top: 0; left: 65.9rem; width: 41rem; height: 34.7rem; border-radius: 3rem; overflow: hidden; box-shadow: -.6rem 0 1.6rem #0009; scale: 1; transition: transform .55s cubic-bezier(.22,.8,.3,1), scale .2s ease; }
+.slider.dragging .card { transition: none; }
+.slider:not(.dragging) .card:hover { scale: 1.04; z-index: 101 !important; }
+.card .art { width: 100%; height: 100%; object-fit: cover; }
+.card h3, .card p { position: absolute; left: 3.3rem; white-space: nowrap; }
+.card h3 { top: 25.9rem; font-size: 2.4rem; }
+.card p { top: 29.7rem; font-size: 1.6rem; font-weight: 700; }
+.card .play { position: absolute; left: 35.3rem; top: 28rem; width: 2.9rem; height: 3.3rem; object-fit: contain; }
+
+h2 { left: 6rem; font-size: 2.4rem; color: #ff7a1a; }
+.h-cat { top: 57.4rem; }
+.h-pop { top: 70.8rem; }
+.h-cat, .h-pop { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.cats { left: 50%; top: 63.1rem; display: flex; gap: 1rem; transform: translateX(-50%); }
+.cats button { font-size: 2.4rem; padding: .9rem 2.9rem; border: 1px solid #fff; border-radius: 5rem; white-space: nowrap; }
+.cats button:hover, .cats button[aria-pressed="true"] { background: #ff7a1a; border-color: #ff7a1a; }
+
+.songs { left: 50%; top: 76.8rem; width: min(172.8rem, calc(100vw - 6rem)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; transform: translateX(-50%); }
+.songs li { position: relative; min-width: 0; aspect-ratio: 1; }
+.songs img { width: 100%; height: 100%; border-radius: 4rem; object-fit: cover; }
+.songs h3, .songs p { position: absolute; left: 2.2rem; white-space: nowrap; }
+.songs h3 { top: 18.6rem; font-size: 3.2rem; }
+.songs p { top: 22.7rem; font-size: 1.6rem; }
+
+footer { left: 0; top: 107.3rem; width: 100%; height: 12.9rem; background: #2e3a5f; }
+footer .footer-content > * { position: absolute; }
+.cover { left: 2.3rem; top: 2.1rem; width: 9.1rem; height: 9.1rem; border-radius: 50%; overflow: hidden; }
+.cover img { position: absolute; left: -1.86rem; top: -.855rem; width: 12.82rem; height: 9.955rem; object-fit: cover; }
+footer strong, .artist { left: 13.3rem; top: 4.5rem; font-size: 2.4rem; }
+.artist { top: 8.3rem; font-size: 1.6rem; font-weight: 700; }
+.prev, .next { top: 4.5rem; width: 4rem; height: 4rem; }
+.prev { left: 41rem; }
+.next { left: 57.1rem; }
+.next img { transform: rotate(180deg); }
+footer button img { width: 100%; height: 100%; object-fit: contain; }
+.main-play { left: 47.2rem; top: 2.6rem; width: 7.7rem; height: 7.7rem; }
+.main-play .tri { position: absolute; left: 2.6rem; top: 2.3rem; width: 2.9rem; height: 3.3rem; }
+.line, .done { left: 65.3rem; top: 6.2rem; width: 65.1rem; height: .3rem; }
+.done { width: 12rem; }
+.knob { left: 76.6rem; top: 5.8rem; width: 1.1rem; }
+time { top: 7.6rem; font-size: 1.2rem; }
+.now { left: 65.3rem; }
+.total { left: 127.9rem; }
+.icons { left: 138.4rem; top: 4.5rem; display: flex; gap: 4rem; }
+.icons button { width: 3.9rem; height: 3.9rem; }
+
+@media (max-width: 1024px) {
+  .page { height: 124rem; }
+  header { height: 9rem; }
+  .page .header-content {
+    left: 0; width: 100%; padding: 0 2.4rem; transform: none;
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .page .header-content > * { position: static; }
+  h1 { flex: 0 0 auto; font-size: 3.6rem; }
+  .search { flex: 1 1 auto; min-width: 0; width: auto; height: 4.4rem; }
+  nav { flex: 0 0 auto; font-size: 1.6rem; }
+
+  .slider { height: 30rem; }
+  .card { left: calc(86.4rem - 18rem); width: 36rem; height: 30rem; border-radius: 2.4rem; }
+  .card h3 { left: 2.4rem; top: 21.5rem; font-size: 2rem; }
+  .card p { left: 2.4rem; top: 25rem; font-size: 1.4rem; }
+  .card .play { left: 28rem; top: 24rem; width: 2.6rem; height: 3rem; }
+
+  .h-cat, .h-pop { font-size: 2rem; }
+  .cats { width: calc(100vw - 4rem); justify-content: flex-start; gap: .8rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button { flex: 0 0 auto; font-size: 1.6rem; padding: .8rem 1.8rem; }
+
+  .songs { width: calc(100vw - 4rem); display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; }
+  .songs::-webkit-scrollbar { display: none; }
+  .songs li { flex: 0 0 21rem; height: 21rem; aspect-ratio: auto; }
+  .songs img { border-radius: 2.4rem; }
+  .songs h3, .songs p { left: 1.4rem; }
+  .songs h3 { top: 13rem; font-size: 1.8rem; }
+  .songs p { top: 16rem; font-size: 1.3rem; }
+
+  footer { top: 105rem; height: auto; }
+  .page footer .footer-content {
+    position: relative; top: auto; left: auto; width: 100%; height: auto; padding: 1.6rem 2.4rem;
+    transform: none; display: grid; grid-template-columns: 6rem minmax(0, 1fr) repeat(3, 4rem);
+    grid-template-rows: auto auto .5rem auto auto; align-items: center; gap: .8rem 1.2rem;
+  }
+  .page footer .footer-content > * { position: static; }
+  .page footer .footer-content > .cover { position: relative; grid-column: 1; grid-row: 1 / 3; width: 6rem; height: 6rem; }
+  .page footer .footer-content > .main-play { position: relative; }
+  .cover img { left: -20%; top: -5%; width: 140%; height: 110%; }
+  footer strong { grid-column: 2; grid-row: 1; left: auto; top: auto; font-size: 1.8rem; }
+  .artist { grid-column: 2; grid-row: 2; left: auto; top: auto; font-size: 1.3rem; }
+  .prev, .main-play, .next { top: auto; width: 3.6rem; height: 3.6rem; }
+  .prev { grid-column: 3; grid-row: 1 / 3; left: auto; }
+  .main-play { grid-column: 4; grid-row: 1 / 3; left: auto; }
+  .next { grid-column: 5; grid-row: 1 / 3; left: auto; }
+  .main-play .tri { left: 1.2rem; top: 1.1rem; width: 1.3rem; height: 1.5rem; }
+  .line, .done { grid-column: 1 / 6; grid-row: 3; left: auto; top: auto; align-self: center; height: .3rem; }
+  .line { width: 100%; }
+  .done { width: 20%; }
+  .knob { grid-column: 1 / 6; grid-row: 3; left: auto; top: auto; width: 1.1rem; height: auto; align-self: center; margin-left: 20%; }
+  time { top: auto; font-size: 1.2rem; }
+  .now { grid-column: 1 / 3; grid-row: 4; left: auto; }
+  .total { grid-column: 4 / 6; grid-row: 4; left: auto; justify-self: end; }
+  .icons { grid-column: 1 / 6; grid-row: 5; position: static; left: auto; top: auto; justify-self: center; gap: 1.6rem; }
+  .icons button { width: 3.2rem; height: 3.2rem; }
+}
+
+@media (max-width: 640px) {
+  .page { height: 96rem; }
+  header { height: 10rem; }
+  .page .header-content {
+    padding: .8rem 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 4rem; gap: 0 1.2rem;
+  }
+  h1 { grid-column: 1; grid-row: 1; font-size: 3rem; }
+  .search { grid-column: 1 / 3; grid-row: 2; width: 100%; height: 3.8rem; }
+  nav { grid-column: 2; grid-row: 1; font-size: 1.3rem; }
+
+  .slider { top: 13rem; height: 24rem; }
+  .card { left: calc(86.4rem - 14rem); width: 28rem; height: 24rem; border-radius: 2rem; }
+  .card h3 { left: 1.8rem; top: 17.2rem; font-size: 1.8rem; }
+  .card p { left: 1.8rem; top: 20rem; font-size: 1.2rem; }
+  .card .play { left: 22.5rem; top: 18.7rem; width: 2.3rem; height: 2.6rem; }
+
+  .h-cat { top: 41rem; }
+  .cats { top: 46rem; width: calc(100vw - 3.2rem); }
+  .cats button { font-size: 1.4rem; padding: .7rem 1.4rem; }
+  .h-pop { top: 54rem; }
+  .songs { top: 59rem; width: calc(100vw - 3.2rem); gap: 1.2rem; }
+  .songs li { flex-basis: 16rem; height: 16rem; }
+  .songs img { border-radius: 1.8rem; }
+  .songs h3, .songs p { left: 1rem; }
+  .songs h3 { top: 10.2rem; font-size: 1.4rem; }
+  .songs p { top: 13rem; font-size: 1.1rem; }
+
+  footer { top: 78rem; }
+  .page footer .footer-content {
+    padding: 1.2rem 1.6rem; grid-template-columns: 5rem minmax(0, 1fr) repeat(3, 3.2rem);
+    gap: .6rem .8rem;
+  }
+  .page footer .footer-content > .cover { width: 5rem; height: 5rem; }
+  .cover img { left: -20%; top: -5%; width: 140%; height: 110%; }
+  footer strong { font-size: 1.5rem; }
+  .artist { font-size: 1.1rem; }
+  .prev, .main-play, .next { width: 3rem; height: 3rem; }
+  .main-play .tri { left: 1rem; top: .9rem; width: 1.1rem; height: 1.3rem; }
+  .icons { gap: 1.2rem; }
+  .icons button { width: 2.8rem; height: 2.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <img class=bg src="./background7.png" alt="" draggable="false">
+    <header>
+      <div class="header-content">
+        <h1><a href="./wavewebsite.html">WAVE</a></h1>
+        <label class="search"><img src="./Search.png" alt="" draggable="false"><input type="search" placeholder="Search music" aria-label="음악 검색"></label>
+        <nav><a href="./wave_login.html">로그인</a> I <a href="./wave_login.html">회원가입</a></nav>
+      </div>
+    </header>
+    <main>
+      <section class="slider" tabindex="0" aria-label="추천 앨범 (좌우 드래그 또는 방향키)">
+        <article class="card" aria-label="My Moon - Dark Flower"><img class=art src="./album5.PNG" alt="" draggable="false"><h3>My Moon</h3><p>Dark Flower</p><img class=play src="./Play.png" alt="" draggable="false"></article>
+        <article class="card" aria-label="My Summy Days - Joe Clark"><img class=art src="./02_Sunny_Days.png" alt="" draggable="false"><h3>My Summy Days</h3><p>Joe Clark</p><img class=play src="./Play.png" alt="" draggable="false"></article>
+        <article class="card" aria-label="Emotional - Park Min Jun"><img class=art src="./03_Emotional.png" alt="" draggable="false"><h3>Emotional</h3><p>Park Min Jun</p><img class=play src="./Play.png" alt="" draggable="false"></article>
+        <article class="card" aria-label="Energetic - Hye Min Ju"><img class=art src="./04_Energetic.png" alt="" draggable="false"><h3>Energetic</h3><p>Hye Min Ju</p><img class=play src="./Play.png" alt="" draggable="false"></article>
+        <article class="card" aria-label="Orchestra - Taylor Stiff"><img class=art src="./05_Cinematic.png" alt="" draggable="false"><h3>Orchestra</h3><p>Taylor Stiff</p><img class=play src="./Play.png" alt="" draggable="false"></article>
+      </section>
+      <h2 class="h-cat">Select Categories</h2>
+      <ul class="cats"><li><button>Happy</button></li><li><button>Sad</button></li><li><button>Rock</button></li><li><button>Relax</button></li><li><button>Party</button></li><li><button>Exercise</button></li><li><button>Romantic</button></li><li><button>Energetic</button></li><li><button>Jazz</button></li><li><button>Travel</button></li></ul>
+      <h2 class="h-pop">Popular Songs</h2>
+      <ul class="songs">
+        <li><img src="./minialbum1.PNG" alt="" draggable="false"><h3>Planet</h3><p>Su Ran</p></li>
+        <li><img src="./minialbum2.PNG" alt="" draggable="false"><h3>High Sky</h3><p>Yappy</p></li>
+        <li><img src="./minialbum3.PNG" alt="" draggable="false"><h3>Party TONIGHT</h3><p>Anners</p></li>
+        <li><img src="./minialbum4.PNG" alt="" draggable="false"><h3>Alone</h3><p>Cinnamon Chasers</p></li>
+        <li><img src="./minialbum5.PNG" alt="" draggable="false"><h3>For You</h3><p>Santa Maria</p></li>
+        <li><img src="./minialbum6.PNG" alt="" draggable="false"><h3>Flavor of Sunset</h3><p>Janjeorim</p></li>
+      </ul>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div class="cover"><img src="./minialbum8.png" alt="" draggable="false"></div>
+        <strong>Echos of Midnight</strong><span class="artist">Park Min Jun</span>
+        <button class="prev" aria-label="이전 곡"><img src="./End.png" alt="" draggable="false"></button>
+        <button class="main-play" aria-label="재생"><img class=ring src="./circle.png" alt="" draggable="false"><img class=tri src="./Play.png" alt="" draggable="false"></button>
+        <button class="next" aria-label="다음 곡"><img src="./End2.png" alt="" draggable="false"></button>
+        <img class=line src="./line.png" alt="" draggable="false"><img class=done src="./progressline.png" alt="" draggable="false"><img class=knob src="./knob.png" alt="" draggable="false">
+        <time class="now">0:44</time><time class="total">3:34</time>
+        <div class="icons"><button aria-label="좋아요"><img src="./heart.png" alt="" draggable="false"></button><button aria-label="다운로드"><img src="./download.png" alt="" draggable="false"></button><button aria-label="음량"><img src="./volume.png" alt="" draggable="false"></button><button aria-label="반복"><img src="./repeat.png" alt="" draggable="false"></button></div>
+      </div>
+    </footer>
+  </div>
+  <script>
+const slider = document.querySelector('.slider');
+const cards = [...slider.querySelectorAll('.card')];
+const n = cards.length;
+const LEFT = [0, 21.1, 39.8];  // 왼쪽 0, 1, 2칸 위치(rem, 디자인 기준)
+const RIGHT = [0, 19.9, 41];   // 오른쪽 0, 1, 2칸 위치
+const STEP = 20.5;           // 한 칸 넘기는 드래그 거리(rem)
+
+let pos = 2;                 // 가운데에 있는 카드 번호 (Emotional)
+let start = null;
+
+const mod = v => ((v % n) + n) % n;
+
+function render() {
+  cards.forEach((card, i) => {
+    const d = mod(i - pos + n / 2) - n / 2;   // -2.5 ~ 2.5 (무한 순환)
+    const a = Math.min(Math.abs(d), 2);
+    const k = Math.floor(a);
+    const X = d < 0 ? LEFT : RIGHT;
+    const x = X[k] + ((X[k + 1] ?? X[k]) - X[k]) * (a - k);
+    card.style.transform = `translate(${Math.sign(d) * x}rem, ${d > 0 ? Math.min(a, 1) * 0.5 : 0}rem)`;
+    card.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
+    card.setAttribute('aria-current', Math.abs(d) < 0.5);
+  });
+}
+
+const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+slider.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  start = { x: e.clientX, pos, card: e.target.closest('.card'), moved: false };
+  slider.setPointerCapture(e.pointerId);
+});
+
+slider.addEventListener('pointermove', e => {
+  if (!start) return;
+  const dx = e.clientX - start.x;
+  if (Math.abs(dx) > 5) start.moved = true;
+  if (!start.moved) return;
+  slider.classList.add('dragging');
+  pos = start.pos - dx / (STEP * rem());   // 마우스를 따라 실시간 이동
+  render();
+});
+
+function end(e) {
+  if (!start) return;
+  slider.classList.remove('dragging');
+  if (start.moved) {
+    const delta = pos - start.pos;
+    // 1/5칸 이상 끌면 다음 앨범으로 넘어감
+    pos = start.pos + Math.sign(delta) * Math.floor(Math.abs(delta) + 0.8);
+  } else if (start.card && e.type === 'pointerup') {
+    // 옆 앨범을 클릭하면 가운데로
+    const i = cards.indexOf(start.card);
+    pos += Math.round(mod(i - pos + n / 2) - n / 2);
+  }
+  start = null;
+  render();
+}
+slider.addEventListener('pointerup', end);
+slider.addEventListener('pointercancel', end);
+
+slider.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') pos--;
+  else if (e.key === 'ArrowRight') pos++;
+  else return;
+  e.preventDefault();
+  render();
+});
+
+render();
+  </script>
+</body>
+</html>

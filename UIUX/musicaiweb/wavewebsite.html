@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAVE - 너의 음악을 들려줘</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.0/nanumbarungothic.css">
+<style>
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-leave .25s ease both}
+::view-transition-new(root){animation:page-enter .25s ease both}
+@keyframes page-leave{to{opacity:0}}
+@keyframes page-enter{from{opacity:0}}
+html.instant-nav{scroll-behavior:auto}
+html.instant-nav::view-transition-old(root),html.instant-nav::view-transition-new(root){animation:none}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+/* ============================================================
+   이미지 경로 (Figma 임시 URL, 7일 후 만료)
+   → Figma에서 각 이미지를 내보내 images/ 폴더에 저장하고
+     아래 경로만 바꿔주세요. 예) url("images/bg-hero.png")
+   ============================================================ */
+:root{
+  --asset: "https://www.figma.com/api/mcp/asset/acaedec6-f555-4e62-8e7b-ef5eb9a316e6";
+  --img-bg-hero:   url("./background1.png");
+  --img-hero:      url("./image1.png");
+  --img-bg-2:      url("./background5.PNG");
+  --img-person-1:  url("./person1.PNG");
+  --img-person-2:  url("./person2.PNG");
+  --img-wave:      url("./image3.PNG");
+  --img-album-1:   url("./album1.PNG");
+  --img-album-2:   url("./album2.PNG");
+  --img-album-3:   url("./album3.PNG");
+  --img-album-4:   url("./album4.PNG");
+  --img-album-5:   url("./album5.PNG");
+  --img-bg-3:      url("./background6.PNG");
+  --img-bg-review: url("./background2.png");
+  --img-tutorial:  url("./video.png");
+
+  --navy: #0a0f2d;
+  --navy-2: #2e3a5f;
+  --navy-3: #0a132f;
+  --orange: #ff7a1a;
+  --orange-soft: #ffb366;
+  --text: #fff;
+  --muted: #d9d9d9;
+  --pad: clamp(20px, 7.9vw, 137px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"NanumBarunGothic","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--navy);color:var(--text);line-height:1.4;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;cursor:pointer}
+img{max-width:100%;display:block}
+.orange{color:var(--orange)}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;pointer-events:none}
+section{position:relative;overflow:hidden}
+section > .inner{position:relative;z-index:1}
+
+/* ---------- 네비게이션 ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:140px;
+  background:#0a0f2dcc;backdrop-filter:blur(6px);
+  display:flex;align-items:center;padding:0 var(--pad);gap:clamp(24px,6vw,105px);
+}
+.nav .logo{font-size:48px;font-weight:700}
+.nav ul{display:flex;gap:clamp(20px,3.9vw,67px);list-style:none;font-size:24px;color:#f5f6fa;font-weight:700}
+.nav ul a:hover,.nav .auth a:hover{color:var(--orange)}
+.nav .auth{margin-left:auto;font-size:24px;color:#f5f6fa;font-weight:700;white-space:nowrap}
+.nav .auth span{margin:0 8px}
+
+/* ---------- 메인 1 ---------- */
+.hero{min-height:1115px;padding-top:140px;position:relative}
+.hero .bg{background-image:var(--img-bg-hero);filter:blur(10.7px);inset:0 -75px 0 -75px}
+.hero .inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:975px;padding:0 var(--pad);gap:40px}
+.hero .inner > div:first-child{transform:translateX(400px)}
+.hero h1{font-size:48px;font-weight:700;margin-bottom:40px}
+.btn-outline{
+  display:inline-block;border:3px solid var(--orange);color:var(--orange);
+  border-radius:12px;padding:24px 48px;font-size:40px;font-weight:700;transition:.2s
+}
+.btn-outline:hover{background:var(--orange);color:#fff}
+.hero .desc{font-size:24px;margin-top:60px;line-height:1.5}
+.hero .more{font-size:24px;font-weight:700;margin-top:80px}
+.hero .more a{display:block;margin-top:14px;color:var(--orange)}
+.hero .visual{
+  justify-self:end;width:min(100%,719px);aspect-ratio:719/763;
+  background:var(--img-hero) center/cover;box-shadow:12px 4px 8.5px 8px #00000066;
+  transform:translateX(-400px)
+}
+
+/* ---------- 메인 2 ---------- */
+.intro{background:var(--navy);min-height:1145px}
+.intro .bg{background-image:var(--img-bg-2);filter:blur(18px)}
+.intro .inner{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;padding:74px var(--pad) 120px calc(var(--pad) - 18px);min-height:1145px}
+.intro .photos{position:relative;min-height:960px}
+.intro .p1,.intro .p2{position:absolute;border-radius:12px;background-size:cover;background-position:center}
+.intro .p1{left:0;top:0;width:82%;aspect-ratio:572/618;background-image:var(--img-person-1)}
+.intro .p2{left:52%;top:440px;width:67.5%;max-width:471px;aspect-ratio:471/513;background-image:var(--img-person-2)}
+.intro .copy{padding-top:32px}
+.intro h2{font-weight:700;font-size:48px;line-height:1.25}
+.intro h2 .big{font-size:64px;color:var(--orange)}
+.intro h2 .logo{display:block;font-size:128px;color:var(--orange);line-height:1.1}
+.intro .sub{font-size:32px;text-align:center;margin-top:50px;line-height:1.7}
+.btn-fill{
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  width:min(100%,417px);height:95px;border-radius:42px;background:var(--orange);
+  font-size:32px;color:#fff;transition:.2s
+}
+.btn-fill:hover{filter:brightness(1.1)}
+.btn-fill .tri{width:0;height:0;border-left:34px solid #fff;border-top:22px solid transparent;border-bottom:22px solid transparent}
+.intro .btn-fill{margin:48px auto 0}
+.intro .wave{
+  width:min(100%,397px);aspect-ratio:1;margin:-10px auto 0;
+  background:var(--img-wave) center/cover
+}
+
+/* ---------- 메인 3 Explore ---------- */
+.explore{background:var(--navy);min-height:1117px}
+.explore .bg{background-image:var(--img-bg-2);filter:blur(14px)}
+.explore .inner{padding:161px 0 120px}
+.tabs{display:flex;justify-content:center;gap:clamp(40px,7vw,140px);font-size:32px;font-weight:700}
+.tabs a{padding-bottom:10px;border-bottom:3px solid transparent}
+.tabs a.on{border-color:#fff}
+.albums{display:flex;gap:48px;padding:60px 100px 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.albums::-webkit-scrollbar{display:none}
+.album{flex:0 0 423px;height:511px;position:relative;scroll-snap-align:start}
+.album .cover{position:absolute;top:0;left:0;right:0;height:443px;background-size:cover;background-position:center}
+.album .chip{
+  position:absolute;top:401px;height:34px;border-radius:17px;background:var(--muted);
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:#fff;padding:0 14px
+}
+.album .chip.views{left:14px;width:105px}
+.album .chip.genre{left:124px;min-width:105px}
+.album .chip i{display:block;width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.album .chip .bars{display:flex;gap:2px;align-items:center;height:16px}
+.album .chip .bars b{width:2px;background:#fff;border-radius:1px}
+.album h3{position:absolute;top:458px;left:0;font-size:24px;font-weight:700;white-space:nowrap}
+.album p{position:absolute;top:495px;left:3px;font-size:14px;font-weight:700;color:var(--muted)}
+.explore .cta{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:60px 83px 0}
+.explore .cta h2{font-size:48px;font-weight:700;text-align:center;line-height:1.3}
+.explore .cta h2 .big{font-size:64px}
+.explore .cta h2 .big.o{color:var(--orange)}
+
+/* ---------- 요금제 ---------- */
+.pricing{background:var(--navy-2);min-height:1119px}
+.pricing .bg{background-image:var(--img-bg-3);opacity:.6;filter:blur(22px)}
+.pricing .inner{padding:187px 117px 90px}
+.pricing h2{font-size:64px;font-weight:700;text-align:center;margin-bottom:75px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,72px);max-width:1494px;margin:0 auto}
+.plan{
+  --plan-border-color:#fff;
+  --plan-radius:12px;
+  position:relative;background:#ffffff33;border-radius:var(--plan-radius);min-height:714px;
+  padding:27px 36px 40px;display:flex;flex-direction:column
+}
+.plan::before{
+  content:"";position:absolute;inset:-4px;padding:4px;border-radius:calc(var(--plan-radius) + 4px);pointer-events:none;
+  background:linear-gradient(to bottom,var(--plan-border-color),transparent);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude
+}
+.plan.pro{--plan-border-color:var(--orange-soft)}
+.plan.premium{--plan-border-color:var(--orange)}
+.plan .name{font-size:64px;font-weight:700;line-height:1.2}
+.plan.pro .name,.plan.pro .price .n,.plan.pro .go{color:var(--orange-soft)}
+.plan.premium .name,.plan.premium .price .n,.plan.premium .go{color:var(--orange)}
+.plan .lead{font-size:20px;font-weight:700;margin-top:40px;line-height:1.5;min-height:60px}
+.plan .price{margin-top:60px;font-weight:700}
+.plan .price .n{font-size:40px}
+.plan .price .u{font-size:20px}
+.plan ol{margin:50px 0 0 24px;font-size:20px;font-weight:700;display:grid;gap:24px}
+.plan .go{margin-top:auto;padding-top:30px;text-align:center;font-size:40px;font-weight:700}
+.plan .go:hover{text-decoration:underline}
+
+/* ---------- 리뷰 / 다운로드 ---------- */
+.review{background:var(--navy-2);min-height:1006px}
+.review .bg{background-image:var(--img-bg-review);filter:blur(20px)}
+.review .inner{padding:164px 108px 70px;display:grid;grid-template-columns:1fr 399px;gap:60px;max-width:1727px;margin:0 auto}
+.review h2{font-size:64px;font-weight:700;line-height:1.1}
+.review h2 .big{font-size:128px;color:var(--orange)}
+.review h2 .mid{font-size:48px}
+.review h3{font-size:36px;font-weight:400;margin-top:60px}
+.review .txt{font-size:20px;margin-top:28px;line-height:1.9}
+.dl-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,460px));gap:46px;margin-top:70px}
+.dl-card{background:var(--navy);border-radius:35px;min-height:352px;padding:32px 40px}
+.dl-card .t{font-size:20px;font-weight:700}
+.dl-btn{
+  display:flex;align-items:center;gap:18px;background:var(--navy-2);border-radius:30px;height:72px;
+  padding:0 20px;margin:24px 0 36px;font-size:20px
+}
+.dl-btn img{height:44px;width:auto}
+.rate{display:flex;gap:30px;align-items:center;margin-top:-6px}
+.rate div{font-size:20px}
+.rate .score{font-size:40px;display:flex;align-items:center;gap:10px}
+.rate small{display:block;color:var(--muted);font-size:15px}
+.star{width:28px;height:28px;fill:#ffc83d}
+.tutorial{
+  width:399px;height:863px;border:3px solid #fff;margin-top:-45px;
+  background:var(--img-tutorial) center/cover
+}
+
+/* ---------- 푸터 ---------- */
+.footer{background:var(--navy-3);height:109px;display:flex;align-items:center;gap:60px;padding:0 38px;color:var(--orange);font-size:20px;font-weight:700}
+.footer .sns{display:flex;gap:14px;margin-left:auto;margin-right:0}
+.footer .sns img{width:296px;height:48px}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1024px){
+  .nav{height:100px;gap:24px}
+  .nav .logo{font-size:38px}
+  .nav ul{gap:20px;font-size:18px}
+  .nav .auth{font-size:17px}
+  .nav .auth span{margin:0 5px}
+  .albums{gap:32px;padding:48px 40px 0}
+  .album{flex-basis:340px;height:420px}
+  .album .cover{height:360px}
+  .album .chip{top:318px;height:30px;font-size:12px}
+  .album .chip.views{left:12px;width:95px}
+  .album .chip.genre{left:112px;min-width:95px}
+  .album h3{top:366px;font-size:18px}
+  .album p{top:398px;font-size:12px}
+}
+@media (max-width:1280px){
+  .hero .inner,.intro .inner,.review .inner{grid-template-columns:1fr}
+  .hero .inner > div:first-child{transform:none}
+  .hero .visual{justify-self:center;margin-bottom:60px;transform:none}
+  .intro .photos{min-height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px}
+  .intro .p1,.intro .p2{position:static;width:100%;max-width:none}
+  .plans{grid-template-columns:1fr;max-width:520px}
+  .tutorial{margin:20px auto 0;max-width:100%}
+  .explore .cta{flex-direction:column;align-items:center}
+}
+@media (min-width:721px) and (max-width:1024px){
+  .pricing{min-height:0}
+  .pricing .inner{padding:130px 24px 60px}
+  .pricing h2{font-size:44px;margin-bottom:40px}
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px);max-width:none}
+  .plan{min-height:500px;padding:20px 14px 24px}
+  .plan .name{font-size:36px}
+  .plan .lead{font-size:14px;margin-top:22px;min-height:60px}
+  .plan .price{margin-top:28px}
+  .plan .price .n{font-size:28px}
+  .plan .price .u{font-size:14px}
+  .plan ol{margin:26px 0 0 16px;font-size:14px;gap:12px}
+  .plan .go{padding-top:20px;font-size:21px}
+}
+@media (max-width:720px){
+  .nav{height:84px}
+  .nav .logo{font-size:32px}
+  .nav ul{display:none}
+  .nav .auth{font-size:15px}
+  .hero{min-height:0;padding-top:84px}
+  .hero .inner{min-height:0;padding-top:60px}
+  .hero h1{font-size:34px}
+  .btn-outline{font-size:20px;padding:16px 20px}
+  .hero .desc,.hero .more{font-size:18px}
+  .intro h2{font-size:30px}
+  .intro h2 .big{font-size:40px}
+  .intro h2 .logo{font-size:80px}
+  .intro .inner{padding:74px 20px 60px;gap:40px}
+  .intro .sub{font-size:20px}
+  .btn-fill{font-size:22px;height:72px}
+  .explore .inner{padding:120px 0 80px}
+  .tabs{font-size:24px;gap:40px}
+  .albums{gap:20px;padding:32px 16px 0}
+  .album{flex-basis:260px;height:340px}
+  .album .cover{height:296px}
+  .album .chip{top:253px;height:28px;font-size:10px;padding:0 10px}
+  .album .chip.views{left:10px;width:86px}
+  .album .chip.genre{left:101px;min-width:86px}
+  .album .chip i{border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
+  .album h3{top:300px;font-size:16px}
+  .album p{top:326px;font-size:11px}
+  .explore .cta{padding:40px 20px 0;gap:24px}
+  .explore .cta h2{font-size:28px}
+  .explore .cta h2 .big{font-size:36px}
+  .pricing .inner{padding:120px 20px 60px}
+  .pricing h2{font-size:34px}
+  .plan{padding:24px 20px 32px}
+  .plan .name{font-size:44px}
+  .plan .go{font-size:28px}
+  .review .inner{padding:100px 20px 60px}
+  .review h2{font-size:36px}
+  .review h2 .big{font-size:72px}
+  .review h2 .mid{font-size:26px}
+  .review h3{font-size:24px}
+  .dl-wrap{grid-template-columns:1fr}
+  .dl-card{padding:24px 20px}
+  .dl-btn{gap:12px;padding:0 14px;font-size:16px}
+  .dl-btn img{height:36px}
+  .tutorial{width:100%;height:auto;aspect-ratio:399/863}
+  .footer{flex-wrap:wrap;height:auto;padding:24px;gap:16px}
+  .footer .sns{margin-left:auto;margin-right:0}
+  .footer .sns img{width:min(296px,70vw);height:auto}
+}
+@media (max-width:480px){
+  .intro .photos{grid-template-columns:1fr}
+}
+</style>
+<script>
+if(new URLSearchParams(location.search).has("instant")){
+  document.documentElement.classList.add("instant-nav");
+}
+</script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<header class="nav">
+  <a class="logo" href="#top">WAVE</a>
+  <ul>
+    <li><a href="#intro">소개</a></li>
+    <li><a href="#explore">리소스</a></li>
+    <li><a href="#pricing">요금제</a></li>
+  </ul>
+  <div class="auth"><a href="./wave_login.html">로그인</a><span>I</span><a href="./wave_login.html">회원가입</a></div>
+</header>
+
+<main id="top">
+  <!-- 메인 1 -->
+  <section class="hero">
+    <div class="bg"></div>
+    <div class="inner">
+      <div>
+        <h1>너의 음악을 들려줘</h1>
+        <a class="btn-outline" href="./wave_login.html">WAVE 무료로 시작하기</a>
+        <p class="desc">음악을 작곡하고 만들어보세요<br><br>간단한 아이디어가 예술 작품으로<br>만들어지는 순간 WAVE</p>
+        <p class="more">더 많은 음악을 공유하고 만들어보기<a href="#pricing">요금제 확인</a></p>
+      </div>
+      <div class="visual" role="img" aria-label="오렌지 빛 미래형 음악 인터페이스"></div>
+    </div>
+  </section>
+
+  <!-- 메인 2 -->
+  <section class="intro" id="intro">
+    <div class="bg"></div>
+    <div class="inner">
+      <div class="photos">
+        <div class="p1" role="img" aria-label="음악을 만드는 사람"></div>
+        <div class="p2" role="img" aria-label="음악을 편집하는 사람"></div>
+      </div>
+      <div class="copy">
+        <h2>작은 아이디어로<br><span class="big">퀄리티 높은</span> 음악을 만드는 <span class="logo">WAVE</span></h2>
+        <p class="sub">작은 아이디어, 쉬운 편집, 빠른 결과<br>높은 퀄리티의 음악을 만들어보세요</p>
+        <a class="btn-fill" href="./sample.html"><span class="tri"></span>샘플 음악 들어보기</a>
+        <div class="wave" role="img" aria-label="음악 파형"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 메인 3 Explore -->
+  <section class="explore" id="explore">
+    <div class="bg"></div>
+    <div class="inner">
+      <nav class="tabs"><a class="on" href="#explore">Explore</a><a href="./wave_resource.html">Resource</a></nav>
+
+      <div class="albums">
+        <article class="album">
+          <div class="cover" style="background-image:var(--img-album-1)"></div>
+          <span class="chip views"><i></i>333K</span><span class="chip genre">Pop</span>
+          <h3>The Journey</h3><p>Ellard Jake</p>
+        </article>
+        <article class="album">
+          <div class="cover" style="background-image:var(--img-album-2)"></div>
+          <span class="chip views"><i></i>120K</span><span class="chip genre">Metal</span>
+          <h3>Dreamscape</h3><p>Joe Lard</p>
+        </article>
+        <article class="album">
+          <div class="cover" style="background-image:var(--img-album-3)"></div>
+          <span class="chip views"><i></i>340K</span><span class="chip genre">OST</span>
+          <h3>Midnight Vibes</h3><p>Park Hye Rin</p>
+        </article>
+        <article class="album">
+          <div class="cover" style="background-image:var(--img-album-4)"></div>
+          <span class="chip views"><i></i>209K</span><span class="chip genre">Ballard</span>
+          <h3>Neon Soul</h3><p>Chang Lee</p>
+        </article>
+        <article class="album">
+          <div class="cover" style="background-image:var(--img-album-5)"></div>
+          <span class="chip views"><i></i>204K</span><span class="chip genre">Pop</span>
+          <h3>Echoes</h3><p>Mariana Mercedes</p>
+        </article>
+      </div>
+
+      <div class="cta">
+        <a class="btn-fill" href="./wave_login.html">로그인 해서 나도 만들기</a>
+        <h2><span class="big o">WAVE </span>에서 만들 수 있는 다양한 음악들<br>전문가가 아니어도 <span class="big">누구나 쉽고 빠르게</span></h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요금제 -->
+  <section class="pricing" id="pricing">
+    <div class="bg"></div>
+    <div class="inner">
+      <h2>당신과 잘 맞는 요금제를 선택하세요</h2>
+      <div class="plans">
+        <article class="plan free">
+          <div class="name">FREE</div>
+          <p class="lead">모든 음악을 무료로 듣고 30초 이내<br>음악을 만들어보세요</p>
+          <p class="price"><span class="n">0원</span> <span class="u">/ 월</span></p>
+          <ol>
+            <li>무료로 WAVE 이용</li>
+            <li>30초 이내 음악은 무료 생성</li>
+            <li>모든 음악을 무료로 듣기 가능</li>
+            <li>기본 기능만 제공</li>
+          </ol>
+          <a class="go" href="./wave_login.html">무료로 시작하기</a>
+        </article>
+
+        <article class="plan pro">
+          <div class="name">PRO</div>
+          <p class="lead">모든 음악을 듣고 다운로드 하세요<br>상업적 관리와 PRO의 기능도 사용해보세요</p>
+          <p class="price"><span class="n">10,000원</span> <span class="u">/ 월</span></p>
+          <ol>
+            <li>모든 음악을 듣고 다운로드 가능</li>
+            <li>매월 2,500 크레딧</li>
+            <li>상업적 이용 권리</li>
+            <li>추가 곡 크레딧 구매 가능</li>
+            <li>PRO 기능 추가</li>
+          </ol>
+          <a class="go" href="#">PRO 시작하기</a>
+        </article>
+
+        <article class="plan premium">
+          <div class="name">PREMIUM</div>
+          <p class="lead">무제한 크레딧으로 무제한 곡을 만들어요<br>WAVE에서 가장 강력한 요금제</p>
+          <p class="price"><span class="n">20,000원</span> <span class="u">/ 월</span></p>
+          <ol>
+            <li>모든 음악을 듣고 다운로드 가능</li>
+            <li>매월 무제한 크레딧</li>
+            <li>상업적 이용 권리 및 제작</li>
+            <li>최고의 성능 모델 이용</li>
+            <li>PERSONA 고급 편집 이용</li>
+          </ol>
+          <a class="go" href="#">PREMIUM 시작하기</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 리뷰 / 다운로드 -->
+  <section class="review">
+    <div class="bg"></div>
+    <div class="inner">
+      <div>
+        <h2>최고의 음악 AI<br><span class="big">WAVE</span> <span class="mid">지금 바로 시작해보세요!</span></h2>
+        <h3>클릭 하나로 전문가처럼 음악을 만들어보세요</h3>
+        <p class="txt">음악 생성뿐만 아니라 아이디어를 얻고 수 많은 사람과 공유하고 음악을 새롭게 경험할 수 있는<br><br>전문가들도 인정한 최고의 음악 AI</p>
+
+        <div class="dl-wrap">
+          <div class="dl-card">
+            <p class="t">Download for Mac</p>
+            <a class="dl-btn" href="#"><span aria-hidden="true" style="font-size:36px"></span>Click to download</a>
+            <p class="t">Download for Windows</p>
+            <a class="dl-btn" href="#" style="margin-bottom:0"><span aria-hidden="true" style="font-size:36px">⊞</span>Click to download</a>
+          </div>
+          <div class="dl-card">
+            <p class="t">Download for Mobile</p>
+            <a class="dl-btn" href="#"><span aria-hidden="true" style="font-size:30px">📱</span>Click to download</a>
+            <div class="rate">
+              <div>Website
+                <div class="score">
+                  <span>4.6</span>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+                </div>
+                <small>+400만 리뷰</small>
+              </div>
+              <div>Mobile
+                <div class="score">
+                  <span>4.8</span>
+                  <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5-1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+                </div>
+                <small>+400만 리뷰</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tutorial" role="img" aria-label="WAVE 사용 방법 튜토리얼"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>WAVE</span>
+  <span>wavestudio@gmail.com</span>
+  <div class="sns"><img src="./footer.png" alt="SNS 아이콘"></div>
+</footer>
+
+</body>
+</html>

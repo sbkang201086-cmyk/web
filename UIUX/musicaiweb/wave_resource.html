@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAVE - Resource</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.0/nanumbarungothic.css">
+<style>
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-leave .25s ease both}
+::view-transition-new(root){animation:page-enter .25s ease both}
+@keyframes page-leave{to{opacity:0}}
+@keyframes page-enter{from{opacity:0}}
+html.instant-nav::view-transition-old(root),html.instant-nav::view-transition-new(root){animation:none}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+/* ============================================================
+   [공통] 페이지 기본 설정 - wave.html 에 이미 있으므로 합칠 때는 생략
+   ============================================================ */
+:root{
+  --navy:#0a0f2d; --orange:#ff7a1a;
+  --img-bg-2: url("https://www.figma.com/api/mcp/asset/b3edc6ae-5081-40db-ae5e-2e23fdd26d0b/377f39789d654e41.png");
+
+  /* 이미지 경로 (Figma 임시 URL, 7일 후 만료)
+     → 내보낸 이미지를 images/ 폴더에 저장하고 경로만 교체하세요 */
+  --img-res-1: url("./resource1.PNG");
+  --img-res-2: url("./resource2.PNG");
+  --img-res-3: url("./resource3.PNG");
+  --img-sfx-1: url("./resource4.PNG");
+  --img-sfx-2: url("./resource5.PNG");
+  --img-sfx-3: url("./resource6.PNG");
+  --img-sfx-4: url("./resource7.PNG");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"NanumBarunGothic","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--navy);color:#fff;line-height:1.4;overflow-x:hidden
+}
+a{color:inherit;text-decoration:none;cursor:pointer}
+
+/* ============================================================
+   [복사 시작] Resource 섹션 CSS  (클래스는 모두 rs- 로 시작)
+   ============================================================ */
+.rs-section{position:relative;overflow:hidden;background:var(--navy);min-height:1117px}
+.rs-bg{position:absolute;inset:0;background:var(--img-bg-2) center/cover;filter:blur(14px);z-index:0;pointer-events:none}
+.rs-inner{position:relative;z-index:1;padding:161px 0 120px}
+
+/* 탭 (Explore / Resource) */
+.rs-tabs{display:flex;justify-content:center;gap:clamp(40px,7vw,140px);font-size:32px;font-weight:700}
+.rs-tabs a{padding-bottom:10px;border-bottom:3px solid transparent}
+.rs-tabs a.on{border-color:#fff}
+
+/* 가로 카드 줄 */
+.rs-row{display:flex;overflow-x:auto;scrollbar-width:none}
+.rs-row::-webkit-scrollbar{display:none}
+.rs-row.top{gap:49px;padding:68px 64px 0}
+.rs-row.bottom{gap:28px;padding:68px 64px 0}
+
+.rs-card{flex:0 0 280px;display:block}
+.rs-card .cover{
+  width:100%;aspect-ratio:280/344;background-size:cover;background-position:center;
+  border:1px solid #ffffff55
+}
+.rs-card h3{font-size:20px;font-weight:700;margin-top:16px}
+.rs-card p{font-size:15px;font-weight:400;margin-top:12px;line-height:1.4}
+.rs-card.sfx{flex-basis:315px}
+.rs-card.sfx .cover{aspect-ratio:315/338}
+
+@media (max-width:720px){
+  .rs-inner{padding-top:120px}
+  .rs-tabs{font-size:24px}
+  .rs-row.top,.rs-row.bottom{padding:40px 20px 0;gap:20px}
+  .rs-card,.rs-card.sfx{flex-basis:240px}
+}
+/* [복사 끝] */
+
+/* ============================================================
+   미리보기용 네비게이션 (wave.html 의 .nav 와 동일)
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:140px;
+  background:#0a0f2dcc;backdrop-filter:blur(6px);
+  display:flex;align-items:center;padding:0 clamp(20px,7.9vw,137px);gap:clamp(24px,6vw,105px)
+}
+.nav .logo{font-size:48px;font-weight:700}
+.nav ul{display:flex;gap:clamp(20px,3.9vw,67px);list-style:none;font-size:24px;color:#f5f6fa;font-weight:700}
+.nav a:hover{color:var(--orange)}
+.nav .auth{margin-left:auto;font-size:24px;color:#f5f6fa;font-weight:700;white-space:nowrap}
+.nav .auth span{margin:0 8px}
+@media (max-width:720px){
+  .nav{height:84px}.nav .logo{font-size:32px}.nav ul{display:none}.nav .auth{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="./wavewebsite.html">WAVE</a>
+  <ul>
+    <li><a href="wave.html#intro">소개</a></li>
+    <li><a href="resource.html">리소스</a></li>
+    <li><a href="wave.html#pricing">요금제</a></li>
+  </ul>
+  <div class="auth"><a href="#">로그인</a><span>I</span><a href="#">회원가입</a></div>
+</header>
+
+<!-- ============================================================
+     [복사 시작] Resource 섹션 HTML
+     ============================================================ -->
+<section class="rs-section" id="explore">
+  <div class="rs-bg"></div>
+  <div class="rs-inner">
+
+    <nav class="rs-tabs">
+      <a href="./wavewebsite.html?instant=1#explore">Explore</a>
+      <a class="on" href="./wave_resource.html">Resource</a>
+    </nav>
+
+    <!-- 윗줄 -->
+    <div class="rs-row top">
+      <a class="rs-card" href="#">
+        <div class="cover" style="background-image:var(--img-res-1)"></div>
+        <h3>Vol. 33 최신 모델</h3>
+        <p>음악을 편집하는 최신 모델 Vol.33 PREMIUM 에서 가능</p>
+      </a>
+      <a class="rs-card" href="#">
+        <div class="cover" style="background-image:var(--img-res-2)"></div>
+        <h3>WAVE STUDIO</h3>
+        <p>PRO 에서부터 가능한 WAVE 사운드 스튜디오</p>
+      </a>
+      <a class="rs-card" href="#">
+        <div class="cover" style="background-image:var(--img-res-3)"></div>
+        <h3>앨범 디자인</h3>
+        <p>AI와 함께 하는 앨범 디자인. 일러스트부터 사진과 텍스트 편집</p>
+      </a>
+      <a class="rs-card" href="#">
+        <div class="cover" style="background-image:var(--img-res-1)"></div>
+        <h3>Vol. 33 최신 모델</h3>
+        <p>음악을 편집하는 최신 모델 Vol.33 PREMIUM 에서 가능</p>
+      </a>
+      <a class="rs-card" href="#">
+        <div class="cover" style="background-image:var(--img-res-2)"></div>
+        <h3>WAVE STUDIO</h3>
+        <p>PRO 에서부터 가능한 WAVE 사운드 스튜디오</p>
+      </a>
+      <a class="rs-card" href="#">
+        <div class="cover" style="background-image:var(--img-res-3)"></div>
+        <h3>앨범 디자인</h3>
+        <p>AI와 함께 하는 앨범 디자인. 일러스트부터 사진과 텍스트 편집</p>
+      </a>
+    </div>
+
+    <!-- 아랫줄 (효과음) -->
+    <div class="rs-row bottom">
+      <a class="rs-card sfx" href="#">
+        <div class="cover" style="background-image:var(--img-sfx-1)"></div>
+        <h3>도시 효과음</h3>
+        <p>도시와 관련된 모든 효과음</p>
+      </a>
+      <a class="rs-card sfx" href="#">
+        <div class="cover" style="background-image:var(--img-sfx-2)"></div>
+        <h3>클래식 효과음</h3>
+        <p>클래식 음악과 효과음</p>
+      </a>
+      <a class="rs-card sfx" href="#">
+        <div class="cover" style="background-image:var(--img-sfx-3)"></div>
+        <h3>바다 효과음</h3>
+        <p>바다와 물 관련된 효과음</p>
+      </a>
+      <a class="rs-card sfx" href="#">
+        <div class="cover" style="background-image:var(--img-sfx-4)"></div>
+        <h3>우주 효과음</h3>
+        <p>우주 관련된 효과음</p>
+      </a>
+      <a class="rs-card sfx" href="#">
+        <div class="cover" style="background-image:var(--img-sfx-1)"></div>
+        <h3>도시 효과음</h3>
+        <p>도시와 관련된 모든 효과음</p>
+      </a>
+    </div>
+
+  </div>
+</section>
+<!-- [복사 끝] -->
+
+<script>
+document.querySelector('.rs-tabs a[href*="instant=1"]').addEventListener("click",function(){
+  document.documentElement.classList.add("instant-nav");
+});
+</script>
+</body>
+</html>
