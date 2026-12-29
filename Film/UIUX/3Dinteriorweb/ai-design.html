@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spacing - AI 디자인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@1.0/nanumbarungothic.css">
+<style>
+:root{
+  --bg:#f2ece5;
+  --nav-bg:#fff8ef;
+  --sheet-bg:#fff8ee;
+  --tan:#a69180;
+  --brown:#654b2a;
+  --olive:#545335;
+
+  /* 이미지 (Figma 임시 URL, 7일 후 만료)
+     → 내보낸 이미지를 images/ 폴더에 저장하고 경로만 교체하세요 */
+  --img-room:    url("./스칸디나비아풍\ 아늑한\ 거실\ 디오라마.png");
+  --img-style-1: url("./따뜻한\ 미니멀\ 모던\ 주방-2.png");
+  --img-style-2: url("./디자인3.PNG");
+  --img-style-3: url("./디자인2.PNG");
+  --img-plant:   url("./plant.png");
+  --img-sofa:    url("./sofa.png");
+  --img-table:   url("./table.png");
+  --img-bed:     url("./bed.png");
+  --img-armchair:url("./armchair.png");
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:"NanumBarunGothic","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:#c9c3bb;color:#000;line-height:1.4
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+
+/* 모바일 화면 (402px 기준) */
+.app{width:100%;max-width:402px;min-height:100vh;margin:0 auto;background:var(--bg);padding-bottom:110px;position:relative;overflow-x:hidden}
+
+.status{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 24px 0 32px;font-size:17px;font-weight:700}
+.status .icons{display:flex;gap:7px;align-items:center}
+.status .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.status .bars i{width:3.3px;background:#000;border-radius:2px}
+
+h1{font-size:16px;font-weight:700;text-align:center;margin-top:30px}
+
+/* 2D / 3D 토글 + 카메라 */
+.tools{position:relative;height:36px;margin-top:26px}
+.toggle{
+  position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:112px;height:36px;border-radius:18px;background:var(--olive);display:flex;overflow:hidden;padding:0
+}
+.toggle button{flex:1;font-size:14px;color:#fff;position:relative;z-index:1;transition:color .2s}
+.toggle .knob{
+  position:absolute;top:0;left:0;width:56px;height:36px;background:#fff;border-radius:18px;transition:transform .25s ease
+}
+.toggle[data-mode="3d"] .knob{transform:translateX(0)}       /* 흰 영역 = 2D 쪽 */
+.toggle[data-mode="2d"] .knob{transform:translateX(56px)}
+.toggle button[data-mode="2d"]{color:#000}
+.toggle[data-mode="2d"] button[data-mode="2d"]{color:#fff}
+.toggle[data-mode="2d"] button[data-mode="3d"]{color:#000}
+.toggle button:focus-visible{outline:2px solid #000;outline-offset:2px}
+
+.cam-btn{position:absolute;right:27px;top:0;width:36px;height:36px}
+.cam-btn svg{width:36px;height:36px;fill:#000}
+
+.room{height:266px;margin:28px 0 0 2px;width:399px;max-width:calc(100% - 3px);background:var(--img-room) center/cover no-repeat}
+
+/* 스타일 선택 */
+h2.sec{font-size:16px;font-weight:400;text-align:center;margin-top:34px}
+.styles{display:flex;gap:16px;padding:0 25px;margin-top:13px;justify-content:space-between}
+.style{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:12px;width:76px}
+.style .c{width:76px;height:76px;border-radius:50%;background-size:cover;background-position:center}
+
+/* 카테고리 탭 */
+.cats{
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);height:51px;margin:30px 15px 0;
+  background:var(--tan);border-radius:16px;padding:3px 4px
+}
+.cats .pill{
+  position:absolute;top:3px;left:4px;width:calc((100% - 8px)/4);height:45px;background:#fff;border-radius:16px;
+  transition:transform .25s ease
+}
+.cats button{position:relative;z-index:1;font-size:14px;color:var(--brown)}
+.cats button[aria-selected="true"]{color:#000}
+.cats button:focus-visible{outline:2px solid #000;outline-offset:-4px;border-radius:16px}
+
+/* 상품 */
+.items{display:flex;gap:22px;overflow-x:auto;padding:17px 16px 0;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.items::-webkit-scrollbar{display:none}
+.item{flex:none;width:120px;height:120px;border-radius:12px;background:#fff center/cover no-repeat;scroll-snap-align:start}
+
+/* 하단 네비게이션 */
+.nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:402px;height:78px;
+  background:var(--nav-bg);display:flex;justify-content:space-around;align-items:flex-start;padding:12px 14px 0;z-index:10
+}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;min-width:52px}
+.nav svg{width:28px;height:28px;fill:#000}
+.nav a:hover{opacity:.65}
+
+/* ============================================================
+   [팝업] 이미지 업로드 바텀시트 — 아래에서 위로 올라옴
+   ============================================================ */
+.backdrop{
+  position:fixed;inset:0;background:#000;opacity:0;visibility:hidden;z-index:50;
+  transition:opacity .3s ease,visibility 0s linear .3s
+}
+.backdrop.open{opacity:.4;visibility:visible;transition:opacity .3s ease}
+
+.sheet{
+  position:fixed;left:50%;bottom:0;z-index:60;width:100%;max-width:402px;
+  height:699px;max-height:92vh;overflow-y:auto;
+  background:var(--sheet-bg);border-radius:12px 12px 0 0;
+  transform:translate(-50%,100%);visibility:hidden;
+  transition:transform .35s cubic-bezier(.22,.8,.3,1),visibility 0s linear .35s;
+  padding:0 30px 40px
+}
+.sheet.open{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+
+.sheet .close{position:absolute;right:20px;top:8px;width:28px;height:28px;display:grid;place-items:center}
+.sheet .close svg{width:19px;height:12px;stroke:#000;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.sheet .shot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:82px;height:36px;font-size:14px}
+.sheet .shot svg{width:36px;height:36px;fill:#000}
+
+.drop{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  width:100%;height:279px;margin-top:11px;background:#f0f0f0;box-shadow:0 4px 4px #00000040;
+  font-size:14px;cursor:pointer;transition:background .2s
+}
+.drop:hover,.drop.drag{background:#e8e8e8}
+.drop svg{width:33px;height:34px;fill:#000}
+
+.sheet .lbl{font-size:14px;margin-top:26px}
+.picks{display:flex;align-items:center;gap:13px;margin-top:20px;overflow-x:auto;padding:0 6px 12px 0;scrollbar-width:none}
+.picks::-webkit-scrollbar{display:none}
+.add{flex:none;width:96px;height:96px;display:grid;place-items:center;margin-right:5px}
+.add svg{width:40px;height:41px;stroke:#000;stroke-width:6;stroke-linecap:round;fill:none}
+.add:hover svg{stroke:var(--brown)}
+.slot{flex:none;width:96px;height:96px;background:#f0f0f0 center/cover no-repeat;box-shadow:0 4px 4px #00000040;position:relative}
+.slot .rm{
+  position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#000a;color:#fff;font-size:14px;line-height:22px;
+  display:none
+}
+.slot.filled .rm{display:block}
+
+.sheet :focus-visible,.cam-btn:focus-visible,.drop:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .sheet,.backdrop,.cats .pill,.toggle .knob{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <span class="icons">
+      <span class="bars"><i style="height:6px"></i><i style="height:9px"></i><i style="height:11px"></i><i style="height:14px"></i></span>
+      <svg width="19" height="14" viewBox="0 0 19 14" fill="#000"><path d="M9.500 2.500c2.600 0 5 1 6.800 2.700l1.200-1.300A12.400 12.400 0 0 0 9.500.7C6.100.7 3 2 .8 4.200l1.200 1.300A9.700 9.700 0 0 1 9.500 2.500zm0 4c1.500 0 2.900.6 4 1.600l1.200-1.300a8.200 8.200 0 0 0-10.400 0L5.500 8.100c1.100-1 2.500-1.600 4-1.600zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      <svg width="29" height="14" viewBox="0 0 29 14"><rect x=".5" y=".5" width="25" height="13" rx="3.500" fill="none" stroke="#000" opacity=".5"/><rect x="2" y="2" width="22" height="10" rx="2" fill="#000"/><rect x="27" y="4.500" width="2" height="5" rx="1" fill="#000" opacity=".5"/></svg>
+    </span>
+  </div>
+
+  <h1>AI 디자인</h1>
+
+  <div class="tools">
+    <!-- 프로토타입: 2D 영역(Subtract) 클릭 → 토글 상태 변경 -->
+    <div class="toggle" data-mode="3d" role="group" aria-label="보기 모드">
+      <span class="knob"></span>
+      <button type="button" data-mode="2d" aria-pressed="false">2D</button>
+      <button type="button" data-mode="3d" aria-pressed="true">3D</button>
+    </div>
+
+    <!-- 프로토타입: Camera 클릭 → 팝업(노드 265:2198) 오버레이 열림 -->
+    <button class="cam-btn" id="open-sheet" type="button" aria-label="사진 업로드 열기" aria-haspopup="dialog" aria-controls="sheet">
+      <svg viewBox="0 0 36 36"><path d="M12.500 5l-1.800 3.500H5.500A3.500 3.500 0 0 0 2 12v15a3.500 3.500 0 0 0 3.500 3.500h25A3.500 3.500 0 0 0 34 27V12a3.500 3.500 0 0 0-3.500-3.500h-5.200L23.500 5zM18 11.500a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zm0 3a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM29 13a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z" fill-rule="evenodd"/></svg>
+    </button>
+  </div>
+
+  <div class="room" role="img" aria-label="스칸디나비아풍 아늑한 거실 디오라마"></div>
+
+  <h2 class="sec">스타일 선택</h2>
+  <div class="styles">
+    <div class="style"><div class="c" style="background-image:var(--img-style-1)"></div>모던</div>
+    <div class="style"><div class="c" style="background-image:var(--img-style-2)"></div>내추럴</div>
+    <div class="style"><div class="c" style="background-image:var(--img-style-3)"></div>클래식</div>
+    <div class="style"><div class="c" style="background-image:var(--img-style-3)"></div>미니멀</div>
+  </div>
+
+  <!-- 프로토타입: 소품/소제/컬러 클릭 → 선택 탭 변경 -->
+  <div class="cats" role="tablist" aria-label="상품 카테고리">
+    <span class="pill"></span>
+    <button role="tab" aria-selected="true"  data-i="0">가구</button>
+    <button role="tab" aria-selected="false" data-i="1">소품</button>
+    <button role="tab" aria-selected="false" data-i="2">소제</button>
+    <button role="tab" aria-selected="false" data-i="3">컬러</button>
+  </div>
+
+  <div class="items" tabindex="0" aria-label="가구 이미지 목록">
+    <div class="item" style="background-image:var(--img-plant)"    role="img" aria-label="식물"></div>
+    <div class="item" style="background-image:var(--img-sofa)"     role="img" aria-label="소파"></div>
+    <div class="item" style="background-image:var(--img-table)"    role="img" aria-label="테이블"></div>
+    <div class="item" style="background-image:var(--img-bed)"      role="img" aria-label="침대"></div>
+    <div class="item" style="background-image:var(--img-armchair)" role="img" aria-label="암체어"></div>
+  </div>
+
+  <nav class="nav" aria-label="하단 메뉴">
+    <!-- 프로토타입: Home Page 클릭 → 메인(노드 212:756) -->
+    <a href="spacing-main.html"><svg viewBox="0 0 26 26"><path d="M13 2L1.500 12H5v11h5.500v-7h5v7H21V12h3.500z"/></svg>홈</a>
+    <a href="ai-design.html" aria-current="page"><svg viewBox="0 0 28 28"><path d="M20.500 2.500l5 5L9 24l-7 2 2-7zM17 6l5 5" fill="#000" stroke="#fff" stroke-width="1.200"/></svg>AI 디자인</a>
+    <a href="#"><svg viewBox="0 0 30 30"><path d="M2 2h12v12H2zM16 2h12v12H16zM2 16h12v12H2zM16 16h12v12H16z"/></svg>프로젝트</a>
+    <!-- 프로토타입: Shopping Cart 클릭 → 쇼핑(노드 258:1989) -->
+    <a href="spacing-shop.html"><svg viewBox="0 0 27 27"><path d="M1 2h4l1 3h19l-3 10H8.500L9 17h14v2.500H7L4 4.500H1zM9 21.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>쇼핑</a>
+    <a href="spacing_profile.html"><svg viewBox="0 0 28 28"><circle cx="14" cy="8" r="6"/><path d="M2 27c0-7 5-11 12-11s12 4 12 11z"/></svg>프로필</a>
+  </nav>
+</div>
+
+<!-- ============ 이미지 업로드 팝업 (바텀시트) ============ -->
+<div class="backdrop" id="backdrop"></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="이미지 업로드" aria-hidden="true">
+  <!-- 프로토타입: More Than(∨) 클릭 → 오버레이 닫기 -->
+  <button class="close" id="close-sheet" type="button" aria-label="닫기">
+    <svg viewBox="0 0 19 12"><path d="M2 2l7.500 7.500L17 2"/></svg>
+  </button>
+
+  <button class="shot" id="take-photo" type="button" style="margin-left:auto;display:flex">
+    사진 찍기
+    <svg viewBox="0 0 36 36"><path d="M12.500 5l-1.800 3.500H5.500A3.500 3.500 0 0 0 2 12v15a3.500 3.500 0 0 0 3.500 3.500h25A3.500 3.500 0 0 0 34 27V12a3.500 3.500 0 0 0-3.500-3.500h-5.200L23.500 5zM18 11.500a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zm0 3a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM29 13a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z" fill-rule="evenodd"/></svg>
+  </button>
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="이미지 업로드">
+    이미지 업로드
+    <svg viewBox="0 0 33 34"><path d="M3 4h27a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm7 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-8 18h29l-8-11-6 7-4-4z" fill-rule="evenodd" transform="translate(0 1)"/></svg>
+  </div>
+
+  <p class="lbl">업로드 할 이미지</p>
+  <div class="picks" id="picks">
+    <button class="add" id="add-more" type="button" aria-label="이미지 추가">
+      <svg viewBox="0 0 40 41"><path d="M20 4v33M3.500 20.500h33"/></svg>
+    </button>
+    <div class="slot"><button class="rm" type="button" aria-label="삭제">×</button></div>
+    <div class="slot"><button class="rm" type="button" aria-label="삭제">×</button></div>
+  </div>
+
+  <input type="file" id="file-pick"   accept="image/*" multiple hidden>
+  <input type="file" id="file-camera" accept="image/*" capture="environment" hidden>
+</section>
+
+<script>
+(function () {
+  /* ---------- 팝업 열기 / 닫기 ---------- */
+  var sheet = document.getElementById('sheet');
+  var backdrop = document.getElementById('backdrop');
+  var openBtn = document.getElementById('open-sheet');
+  var closeBtn = document.getElementById('close-sheet');
+
+  function openSheet() {
+    sheet.classList.add('open');
+    backdrop.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { closeBtn.focus(); }, 50);
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    backdrop.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    openBtn.focus();
+  }
+  openBtn.addEventListener('click', openSheet);
+  closeBtn.addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+
+  /* ---------- 이미지 업로드 ---------- */
+  var drop = document.getElementById('drop');
+  var picks = document.getElementById('picks');
+  var filePick = document.getElementById('file-pick');
+  var fileCam = document.getElementById('file-camera');
+
+  drop.addEventListener('click', function () { filePick.click(); });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); filePick.click(); }
+  });
+  document.getElementById('add-more').addEventListener('click', function () { filePick.click(); });
+  document.getElementById('take-photo').addEventListener('click', function () { fileCam.click(); });
+
+  ['dragenter', 'dragover'].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('drag'); });
+  });
+  drop.addEventListener('drop', function (e) { addFiles(e.dataTransfer.files); });
+  filePick.addEventListener('change', function () { addFiles(filePick.files); filePick.value = ''; });
+  fileCam.addEventListener('change', function () { addFiles(fileCam.files); fileCam.value = ''; });
+
+  var uploaded = []; // 서버 전송이 필요하면 이 배열의 File 객체를 사용하세요
+
+  function addFiles(list) {
+    Array.prototype.forEach.call(list, function (file) {
+      if (!file.type || file.type.indexOf('image/') !== 0) return;
+      uploaded.push(file);
+      var url = URL.createObjectURL(file);
+      var slot = picks.querySelector('.slot:not(.filled)');
+      if (!slot) {
+        slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.innerHTML = '<button class="rm" type="button" aria-label="삭제">×</button>';
+        picks.appendChild(slot);
+      }
+      slot.classList.add('filled');
+      slot.style.backgroundImage = 'url("' + url + '")';
+      slot._file = file;
+      slot._url = url;
+    });
+  }
+
+  picks.addEventListener('click', function (e) {
+    var rm = e.target.closest('.rm');
+    if (!rm) return;
+    var slot = rm.parentNode;
+    var i = uploaded.indexOf(slot._file);
+    if (i > -1) uploaded.splice(i, 1);
+    if (slot._url) URL.revokeObjectURL(slot._url);
+    // 기본 빈칸 2개는 유지하고, 추가된 칸은 제거
+    if (picks.querySelectorAll('.slot').length > 2) {
+      slot.remove();
+    } else {
+      slot.classList.remove('filled');
+      slot.style.backgroundImage = '';
+      slot._file = slot._url = null;
+    }
+  });
+
+  /* ---------- 2D / 3D 토글 ---------- */
+  var toggle = document.querySelector('.toggle');
+  toggle.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.dataset.mode;
+      toggle.dataset.mode = m;
+      toggle.querySelectorAll('button').forEach(function (x) {
+        x.setAttribute('aria-pressed', x.dataset.mode === m ? 'true' : 'false');
+      });
+    });
+  });
+
+  /* ---------- 카테고리 탭 ---------- */
+  var cats = document.querySelector('.cats');
+  var pill = cats.querySelector('.pill');
+  cats.querySelectorAll('[role="tab"]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      cats.querySelectorAll('[role="tab"]').forEach(function (x) {
+        x.setAttribute('aria-selected', x === t ? 'true' : 'false');
+      });
+      pill.style.transform = 'translateX(' + (Number(t.dataset.i) * 100) + '%)';
+    });
+  });
+})();
+</script>
+</body>
+</html>
