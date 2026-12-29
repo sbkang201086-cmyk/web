@@ -1,6 +1,6 @@
 let slides = [
-  "images/slide01.png",
-  "images/slide02.png",
+  "/web/images/slide01.png",
+  "/web/images/slide02.png",
   "/images/slide03.png",
   "/images/slide04.png",
   "/images/slide05.png",
