@@ -1,0 +1,64 @@
+@charset "UTF-8";
+  /* 색상·폰트는 여기서 Figma 값으로 바꾸세요 */
+  :root{--bg:linear-gradient(to bottom,#D4BFA2 0%,#232C3B 15%,#232C3B 85%,#D4BFA2 100%);--ink:#181818;--soft:#e9ecf1;--font:"Pretendard","Noto Sans KR",sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden}
+  #app{width:1440px}
+  section{position:relative;width:1440px;overflow:hidden}
+  section>*{position:absolute}
+  h1{left:0;top:100px;width:1440px;text-align:center;font-size:120px;line-height:185px;white-space:nowrap;z-index:10}
+  h1 img{display:block;width:100%;height:auto}
+  h2{font-size:30px;line-height:36px;white-space:nowrap}
+  p,time{font-size:19px;line-height:23px;white-space:nowrap}
+  time{font-size:15px;line-height:18px}
+  .big{font-size:34px;line-height:48px;font-weight:600;white-space:nowrap}
+  /* 이미지 자리: 파일이 없으면 파일 경로가 표시됩니다 */
+  .slot{display:flex;align-items:center;justify-content:center;font-size:13px;color:#667;background:var(--soft);overflow:hidden}
+  .slot img{width:100%;height:100%;object-fit:contain}
+  .slider{left:0;top:208px;width:1440px;height:641px;touch-action:pan-y}
+  .slider img{object-fit:cover;position:absolute;inset:0;transition:transform .5s ease}
+  .nav{top:874px;left:0;width:1440px;display:flex;justify-content:center;align-items:center;gap:32px;color:#fff}
+  .nav button{color:#fff;border-color:#fff;font-size:12px}
+  button{font:inherit;font-size:20px;border:1px solid var(--ink);background:none;color:inherit;border-radius:99px;padding:8px 22px;cursor:pointer}
+  #num{font-size:23px;min-width:120px;text-align:center;font-variant-numeric:tabular-nums}
+  button:focus-visible{outline:3px solid #47f}
+  .card{width:369px;height:196px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;background:rgba(255,255,255,.3);border-radius:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:32px;font-weight:400;color:#fff;text-decoration:none;transition:background-color .25s ease,transform .25s ease}
+  .card:hover{background:#232C3B;transform:scale(1.05)}
+  .uiux-card{flex-direction:column;gap:0}
+  .uiux-label{transition:transform .25s ease}
+  .uiux-options{display:flex;align-items:center;justify-content:center;gap:36px;max-height:0;overflow:hidden;opacity:0;transform:translateY(-12px);transition:max-height .3s ease,opacity .2s ease,transform .3s ease}
+  .uiux-options a{color:#fff;text-decoration:none;font-size:28px}
+  .uiux-options a:hover{text-decoration:underline}
+  .uiux-card:hover .uiux-label,.uiux-card:focus-within .uiux-label{transform:translateY(-8px)}
+  .uiux-card:hover .uiux-options,.uiux-card:focus-within .uiux-options{max-height:48px;opacity:1;transform:translateY(0)}
+
+/* 2페이지: 가운데 정렬 */
+.about{inset:0;display:flex;justify-content:center;align-items:center;gap:120px;color:#fff}
+.profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;width:560px}
+.profile .heading{width:353px;height:111px;background:none;transform:translateY(100px)}
+.profile .photo{width:217px;height:288px;border-radius:50%;transform:translateY(200px)}
+.circle img{width:660px;height:360px;object-fit:contain}
+.me{width:360px;display:flex;justify-content:center;transform:translateY(-100px)}
+.me img{width:260px;height:auto}
+.profile p{line-height:37px}
+.info{display:flex;flex-direction:column;gap:64px;width:600px;color:#fff}
+.info h2{margin-bottom:20px}
+.info p{line-height:36px}
+.info time{display:inline-block;width:190px;font-size:15px}
+
+/* 3페이지: 양옆 여백 240px, 작은 번호 */
+.toc{top:0;bottom:0;left:240px;right:240px;display:flex;justify-content:space-between;align-items:center;color:#D3BE9F}
+.toc ol{list-style:none;display:flex;flex-direction:column;gap:56px}
+.toc li{display:flex;align-items:baseline;gap:32px}
+.toc li b{width:32px;font-size:44px}
+.toc li span{font-size:30px}
+.toc li a{color:inherit;text-decoration:none}
+.toc li span:hover{color:#fff}
+.toc li:hover b{color:#fff}
+.toc small{margin-left:16px;font-size:15px}
+.side{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:24px;color:#D3BE9F}
+.side .contents-art{position:relative;width:120px;height:560px;flex:none}
+.side .contents-art img{position:absolute;top:50%;left:50%;width:560px;height:auto;max-width:none;transform:translate(-50%,-50%) rotate(270deg)}
+.side h2{writing-mode:vertical-rl;font-size:40px;transform:rotate(180deg)}
+#intro{color:#fff}

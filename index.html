@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Su Bin Kang Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="page-transition.css">
+<style>
+@view-transition{navigation:none}
+@keyframes portfolio-drop-in{from{opacity:0;translate:0 -24px}to{opacity:1;translate:0 0}}
+#portfolio.is-entering img,body.text-entering #app :is(h2,h3,p,button,#num,.toc li,.card-label,.uiux-label,.uiux-options a){animation:portfolio-drop-in .7s cubic-bezier(.16,1,.3,1) both}
+@media(prefers-reduced-motion:reduce){#portfolio.is-entering img,body.text-entering #app :is(h2,h3,p,button,#num,.toc li,.card-label,.uiux-label,.uiux-options a){animation:none}}
+#intro .intro-content{inset:0;transform:scale(.8);transform-origin:center}
+#intro .intro-content>*{position:absolute}
+#links .links-content{inset:0}
+#links .links-content>*{position:absolute}
+@media(min-width:1025px){#links .links-content{transform:scale(.8);transform-origin:center}}
+</style>
+</head>
+<body>
+<main id="app">
+
+<!-- 1. MY PORTFOLIO -->
+<section id="portfolio" style="height:1024px">
+  <h1><img src="./my portfolio glass effect.png" alt="My Portfolio"></h1>
+  <div class="slot slider" id="slider" aria-live="polite"></div>
+  <div class="nav">
+    <button id="prev" aria-label="이전 슬라이드">이전</button>
+    <span id="num">01 / 17</span>
+    <button id="next" aria-label="다음 슬라이드">다음</button>
+  </div>
+</section>
+
+<!-- 2. About Me -->
+<section id="about" style="height:1023px">
+  <div class="about">
+    <div class="profile">
+      <div class="slot heading"><img src="./About png.png" alt="About"></div>
+      <div class="circle"><img src="./circle.png" alt="circle"></div>
+      <div class="me"><img src="./me png.png" alt="me"></div>
+      <h2>Who I Am</h2>
+      <p>강수빈 Su Bin Kang<br>2002. 01. 03<br>010 4464 8829<br>sbkang201086@gmail.com</p>
+    </div> 
+    <div class="info">
+      <div><h2>Education</h2>
+        <p><time>2022.02~2027.02</time>성균관대학교 예술대학 영상학과 전공<br><time></time>미디어커뮤니케이션 부전공</p>
+        <p><time>2026.07~2027.01</time>MBC아카데미 UI/UX 샬라살라</p></div>
+      <div><h2>License</h2></div>
+      <div><h2>Experience</h2></div>
+      <div><h2>Skills</h2>
+        <p>Design Tools  I   Illustrator · Photoshop · Figma ·  Lightroom · Canva<br>
+        Video Tools  I   Premiere Pro · After Effects · Davinci Resolve <br>
+        Documents  I   Powerpoint · Excel · Notion · Google Documents · Naver Blog<br>
+        AI Tools  I   ChatGPT · Claude  ·  Gemini  ·  Higgsfield </p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Table of Contents -->
+<section id="toc" style="height:1032px">
+  <div class="toc">
+    <ol>
+      <li><b>1</b><span><a href="#portfolio">My Portfolio</a></span></li>
+      <li><b>2</b><span><a href="#about">About Me</a></span></li>
+      <li><b>3</b><span><a href="#toc">Table of Contents</a></span></li>
+      <li><b>4</b><span><a href="#intro">Introduction</a></span></li>
+      <li><b>5</b><span><a href="#links">Leading Page</a><small>(UI/UX 디자인 · 단편영화 · 콘텐츠 영상)</small></span></li>
+    </ol>
+    <div class="side">
+      <div class="contents-art"><img src="./contents glass effect.png" alt="Contents"></div>
+      <h2>TABLE OF</h2>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Introduction -->
+<section id="intro" style="height:1016px">
+  <div class="intro-content">
+    <img src="./bubble.png" alt="" style="left:286px;top:74px;width:868px;height:868px;object-fit:contain">
+    <div class="slot" style="left:345px;top:265px;width:551px;height:190px;background:none"><img src="./soapbubble.png" alt="비눗방울"></div>
+    <p class="big" style="left:269px;top:373px">저는</p>
+    <p class="big" style="left:896px;top:373px">같은 사람입니다</p>
+    <p class="big" style="left:269px;top:484px">세상의 다양한<br>빛을 담아<br>나만의 색으로<br>반짝이는</p>
+    <div class="slot" style="left:641px;top:556px;width:396px;height:238px;background:none"><img src="./사람 glass effect.png" alt="사람"></div>
+    <p class="big" style="left:1003px;top:680px">입니다</p>
+  </div>
+</section>
+
+<!-- 5. 상세페이지 이동 (href에 상세페이지 주소를 넣으세요) -->
+<section id="links" style="height:1025px">
+  <div class="links-content">
+    <a class="card" href="./sns.html" style="left:341px;top:306px"><span class="card-label">BLOG / SNS</span></a>
+    <div class="card uiux-card" style="left:730px;top:306px">
+      <span class="uiux-label">UI/UX DESIGN</span>
+      <div class="uiux-options">
+        <a href="./UIUX/3Dinteriorweb/spacing.html">Mobile</a>
+        <a href="./UIUX/musicaiweb/wave.html">Website</a>
+      </div>
+    </div>
+    <a class="card" href="./Film/movie.html" style="left:341px;top:522px"><span class="card-label">FILM</span></a>
+    <a class="card" href="./works.html" style="left:730px;top:522px"><span class="card-label">CONTENT VIDEO</span></a>
+  </div>
+</section>
+</main>
+
+<script src="script.js"></script>
+<script>
+const portfolio = document.getElementById("portfolio");
+requestAnimationFrame(() => {
+  portfolio.classList.add("is-entering");
+  document.body.classList.add("text-entering");
+});
+setTimeout(() => {
+  portfolio.classList.remove("is-entering");
+  document.body.classList.remove("text-entering");
+}, 1100);
+</script>
+</body>
+</html>
