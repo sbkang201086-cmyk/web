@@ -1,21 +1,21 @@
 let slides = [
-  "images/slide01.PNG",
-  "images/slide02.PNG",
-  "images/slide03.PNG",
+  "images/slide01.png",
+  "images/slide02.png",
+  "images/slide03.png",
   "images/slide04.png",
-  "images/slide05.PNG",
-  "images/slide06.PNG",
-  "images/slide07.PNG",
-  "images/slide08.PNG",
-  "images/slide09.PNG",
+  "images/slide05.png",
+  "images/slide06.png",
+  "images/slide07.png",
+  "images/slide08.png",
+  "images/slide09.png",
   "images/slide010.jpg",
-  "images/slide11.PNG",
-  "images/slide12.PNG",
-  "images/slide13.PNG",
-  "images/slide14.PNG",
-  "images/slide15.PNG",
+  "images/slide11.png",
+  "images/slide12.png",
+  "images/slide13.png",
+  "images/slide14.png",
+  "images/slide15.png",
   "images/slide16.jpg",
-  "images/slide17.PNG"
+  "images/slide17.png"
 ];
 let current = 0;
 let activeSlide = null;
